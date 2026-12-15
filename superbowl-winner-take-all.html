@@ -438,8 +438,18 @@
           if (!sqRes.ok) { await fetchRemoteState(true); showToast(`Square #${sqNum} was just taken. Pick another.`, 'error'); return false; }
           const cRes = await fetch(getFirebaseEndpoint(`/contacts/${sqNum}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(contactEntries[sqNum]) });
           if (!cRes.ok) throw new Error('Contact save failed');
+          sendToNotion(contactEntries[sqNum]);
         }
         return true;
+      }
+      function sendToNotion(entry) {
+        if (!FB.signupWebhook) return;
+        try {
+          const body = new URLSearchParams();
+          Object.keys(entry).forEach((k) => body.append(k, String(entry[k] ?? '')));
+          body.append('pool', POOL_ID);
+          fetch(FB.signupWebhook, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        } catch (e) {}
       }
       async function pushFullRemoteState() { await adminFetch('/board', 'PUT', boardState); }
       function updateSyncBadge(isLive, isError = false) {

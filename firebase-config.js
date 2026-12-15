@@ -3,5 +3,7 @@
 // Security comes from the Realtime Database rules and the commissioner sign-in.
 window.LGTM_FIREBASE = {
   databaseURL: 'https://super-bowl-xli-default-rtdb.firebaseio.com',
-  apiKey: 'AIzaSyBpora3vgbUNH1_p75B3ewxdv9CHSg_u40'
+  apiKey: 'AIzaSyBpora3vgbUNH1_p75B3ewxdv9CHSg_u40',
+  // Each new sign-up is also sent here (Zapier) so it lands in Notion.
+  signupWebhook: 'https://hooks.zapier.com/hooks/catch/28716797/dSm6il5CZ7KKghFr/'
 };
