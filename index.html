@@ -3,411 +3,1095 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Get This Money | Super Bowl LXI Pools</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Let's Get This Money — Weekly Pool Command Center</title>
   <style>
     :root {
-      --bg-void: #040711;
-      --silver-bright: #f8fafc;
-      --silver-mid: #cbd5e1;
-      --silver-deep: #475569;
-      --crimson-glow: rgba(185, 28, 28, 0.35);
-      --emerald-glow: rgba(16, 185, 129, 0.28);
+      --bg-void: #05070b;
+      --bg-carbon: #0b0f17;
+      --panel-glass: rgba(14, 19, 29, 0.88);
+      --titanium-light: #e2e8f0;
+      --titanium-mid: #94a3b8;
+      --titanium-dark: #334155;
+      --crimson: #ef4444;
+      --crimson-deep: #7f1d1d;
+      --crimson-glow: rgba(239, 68, 68, 0.45);
+      --cyan: #00f0ff;
+      --cyan-glow: rgba(0, 240, 255, 0.35);
+      --zelle-purple: #a855f7;
+      --zelle-glow: rgba(168, 85, 247, 0.42);
+      --cashapp-green: #10b981;
+      --cashapp-glow: rgba(16, 185, 129, 0.42);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(248, 250, 252, 0.12) 0%, rgba(139, 21, 30, 0.16) 36%, transparent 72%),
-        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(185, 28, 28, 0.1), transparent 45%),
-        linear-gradient(180deg, #070c1a 0%, #03060d 100%);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(239, 68, 68, 0.14), transparent 32%),
+        radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.1), transparent 36%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px),
+        var(--bg-void);
       color: var(--text-main);
       min-height: 100vh;
+      padding: clamp(12px, 2vw, 22px);
+    }
+
+    .hud-shell {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Top Titanium Chrome Header Bar */
+    .command-header {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(10, 14, 22, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius);
+      padding: 16px 22px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px 40px;
-      perspective: 1200px;
-    }
-
-    .hub-wrap {
-      width: 100%;
-      max-width: 1060px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    /* 3D Stadium Cover Hero with banner.jpg */
-    .cover-hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 26px;
-      border: 1.5px solid rgba(203, 213, 225, 0.45);
-      background:
-        linear-gradient(180deg, rgba(6, 10, 22, 0.52) 0%, rgba(4, 7, 17, 0.88) 100%),
-        url('./banner.jpg') center/cover no-repeat;
+      justify-content: space-between;
+      gap: 16px;
       box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.85),
-        0 0 40px rgba(203, 213, 225, 0.1),
-        inset 0 1px 0 rgba(248, 250, 252, 0.35);
-      padding: 46px 26px 34px;
-      text-align: center;
-    }
-
-    .hero-inner {
+        0 18px 40px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
       position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
     }
 
-    .top-ribbon {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 20px;
+      gap: 8px;
+      background: rgba(5, 7, 11, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 7px 13px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(139, 21, 30, 0.88), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(248, 250, 252, 0.5);
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--titanium-light);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .title-plaque {
+      text-align: center;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .title-plaque h1 {
+      font-size: clamp(1.45rem, 2.7vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 52%, #64748b 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 240, 255, 0.2));
+    }
+
+    .title-plaque p {
+      font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--silver-bright);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .cover-title {
-      font-family: 'Oswald', 'Inter', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      color: var(--cyan);
+      margin-top: 3px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 78%, #475569 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.9));
     }
 
-    .cover-sub {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f1f5f9;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-
-    .meta-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-      padding: 8px 18px;
+    /* Crimson Plasma Reactor Button */
+    .btn-reactor {
+      background: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+      border: 1px solid #f87171;
+      color: #ffffff;
+      padding: 13px 20px;
       border-radius: 12px;
-      background: rgba(5, 8, 17, 0.82);
-      border: 1px solid rgba(203, 213, 225, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
-      backdrop-filter: blur(10px);
-    }
-
-    .meta-bar span strong { color: var(--silver-bright); }
-
-    .pool-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    @media (max-width: 740px) {
-      .pool-cards { grid-template-columns: 1fr; }
-    }
-
-    .pool-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: 26px 24px 24px;
-      backdrop-filter: blur(18px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card-standard {
-      background: linear-gradient(155deg, rgba(110, 16, 26, 0.52) 0%, rgba(12, 20, 42, 0.92) 55%, rgba(6, 10, 22, 0.96) 100%);
-      border: 1.5px solid rgba(203, 213, 225, 0.38);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), 0 0 30px var(--crimson-glow), inset 0 1px 0 rgba(248, 250, 252, 0.28);
-    }
-
-    .card-standard:hover {
-      transform: translateY(-6px) rotateX(2deg);
-      border-color: var(--silver-bright);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9), 0 0 42px rgba(185, 28, 28, 0.45);
-    }
-
-    .card-winner {
-      background: linear-gradient(155deg, rgba(11, 92, 56, 0.52) 0%, rgba(9, 28, 24, 0.92) 55%, rgba(5, 12, 14, 0.96) 100%);
-      border: 1.5px solid rgba(203, 213, 225, 0.38);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), 0 0 30px var(--emerald-glow), inset 0 1px 0 rgba(248, 250, 252, 0.28);
-    }
-
-    .card-winner:hover {
-      transform: translateY(-6px) rotateX(2deg);
-      border-color: var(--silver-bright);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9), 0 0 42px rgba(16, 185, 129, 0.4);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-badge {
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: rgba(5, 8, 17, 0.72);
-      border: 1px solid rgba(203, 213, 225, 0.45);
-      color: var(--silver-bright);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .card-price {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .card-title {
-      font-family: 'Oswald', 'Inter', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      line-height: 1.08;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
-      margin-bottom: 8px;
-    }
-
-    .card-desc {
-      font-size: 14px;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-
-    .prize-box {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(4, 7, 15, 0.78);
-      border: 1px solid rgba(203, 213, 225, 0.3);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-
-    .prize-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .prize-value {
-      font-family: 'Oswald', 'Inter', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--silver-bright);
-    }
-
-    .btn-enter {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 13px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      color: #090d16;
-      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      font-size: 0.86rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 10px 26px rgba(203, 213, 225, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow:
+        0 0 24px var(--crimson-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-enter:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(203, 213, 225, 0.4);
+    .btn-reactor:hover, .btn-reactor:focus-visible {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 0 34px rgba(239, 68, 68, 0.75);
+      outline: none;
     }
 
-    .hub-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(10, 17, 36, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .btn-subtle {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(203, 213, 225, 0.5);
-      color: var(--silver-bright);
-      padding: 8px 15px;
+    .btn {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: var(--titanium-light);
+      padding: 9px 14px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan-glow);
+      outline: none;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chassis-panel {
+      background: var(--panel-glass);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--titanium-light);
+    }
+
+    /* Left Slate Cards */
+    .slate-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .slate-card {
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(180deg, rgba(20, 27, 40, 0.9), rgba(9, 13, 21, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .slate-card:hover, .slate-card:focus-visible {
+      border-color: var(--titanium-light);
+      outline: none;
+    }
+
+    .slate-card.active {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 12px rgba(0, 240, 255, 0.12);
+    }
+
+    .slate-card .top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--titanium-mid);
+      margin-bottom: 3px;
+    }
+
+    .slate-card.active .top-meta {
+      color: var(--cyan);
+    }
+
+    .slate-card.superbowl .top-meta {
+      color: var(--crimson);
+    }
+
+    .slate-card .game-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .slate-card .game-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Payment Channel Telemetry Strip (Zelle, Cash App, Collected, Outstanding) */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-top: 8px;
+    }
+
+    .telemetry-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 28, 42, 0.95), rgba(7, 10, 17, 0.98));
+      border-radius: 13px;
+      padding: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .telemetry-card .ch-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--titanium-mid);
+    }
+
+    .telemetry-card .ch-value {
+      font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+      font-weight: 900;
+      margin-top: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .telemetry-card .ch-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Zelle Purple Telemetry */
+    .telemetry-card.zelle {
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.18), inset 0 0 18px rgba(168, 85, 247, 0.08);
+    }
+    .telemetry-card.zelle .ch-value {
+      color: #c084fc;
+      text-shadow: 0 0 18px var(--zelle-glow);
+    }
+
+    /* Cash App Green Telemetry */
+    .telemetry-card.cashapp {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.18), inset 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+    .telemetry-card.cashapp .ch-value {
+      color: #34d399;
+      text-shadow: 0 0 18px var(--cashapp-glow);
+    }
+
+    /* Total Collected Cyan Telemetry */
+    .telemetry-card.collected {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.15);
+    }
+    .telemetry-card.collected .ch-value {
+      color: var(--cyan);
+      text-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    /* Outstanding Red Telemetry */
+    .telemetry-card.outstanding {
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.18);
+    }
+    .telemetry-card.outstanding .ch-value {
+      color: #f87171;
+      text-shadow: 0 0 18px var(--crimson-glow);
+    }
+
+    /* Live Incoming Pop-Up Pill */
+    .incoming-pill {
+      position: absolute;
+      top: -11px;
+      right: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .incoming-pill.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .incoming-pill.zelle-pill {
+      background: #2e1065;
+      color: #e9d5ff;
+      border: 1px solid #c084fc;
+      box-shadow: 0 0 14px var(--zelle-glow);
+    }
+
+    .incoming-pill.cashapp-pill {
+      background: #064e3b;
+      color: #a7f3d0;
+      border: 1px solid #34d399;
+      box-shadow: 0 0 14px var(--cashapp-glow);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .pop-flash {
+      animation: cardPop 0.4s ease;
+    }
+
+    /* Stage Split: 100-Square Matrix + Ledger */
+    .stage-split {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1240px) {
+      .stage-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .matrix-box {
+      background: rgba(6, 9, 15, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .matrix-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--titanium-light);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+    }
+
+    .sq-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      border-radius: 4px;
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .sq-cell.paid {
+      background: rgba(0, 240, 255, 0.22);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: inset 0 0 6px var(--cyan-glow);
+    }
+
+    .sq-cell.unpaid {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: var(--crimson);
+      color: #fecaca;
+    }
+
+    /* Controls & Table */
+    .form-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      background: rgba(5, 8, 14, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(6, 9, 15, 0.85);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.5);
+      color: var(--titanium-mid);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .status-badge.paid {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    .status-badge.unpaid {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid var(--crimson);
+    }
+
+    .method-tag {
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+    .method-tag.zelle { color: #c084fc; }
+    .method-tag.cashapp { color: #34d399; }
+
+    .footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      padding: 11px 18px;
-      border-radius: 12px;
-      background: rgba(10, 17, 36, 0.96);
-      border: 1px solid rgba(203, 213, 225, 0.55);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
       opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
       pointer-events: none;
-      z-index: 50;
+      transition: opacity 0.2s ease;
+      z-index: 60;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .toast.show { opacity: 1; }
+
+    dialog {
+      margin: auto;
+      background: #0b0f17;
+      color: var(--text-main);
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      padding: 20px;
+      width: min(580px, 94vw);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog textarea {
+      width: 100%;
+      min-height: 150px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
   </style>
 </head>
 <body>
-  <main class="hub-wrap">
-    <header class="cover-hero">
-      <div class="hero-inner">
-        <span class="top-ribbon">Super Bowl LXI • Football Squares</span>
-        <h1 class="cover-title">Let's Get This Money</h1>
-        <p class="cover-sub">Sunday, February 14, 2027 • 6:30 PM ET</p>
-        <div class="meta-bar">
-          <span><strong>$50</strong> Per Square</span>
-          <span>•</span>
-          <span>Payment Due: <strong>Feb 7, 2027</strong></span>
-          <span>•</span>
-          <span><strong>No Overtime</strong></span>
-        </div>
+  <div class="hud-shell">
+    <!-- Top Titanium Header -->
+    <header class="command-header">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>NETWORK: ONLINE • JCG IV</span>
       </div>
+
+      <div class="title-plaque">
+        <h1>Let's Get This Money</h1>
+        <p>Commanders • Playoffs • Super Bowl LXI Pool Hub</p>
+      </div>
+
+      <button class="btn-reactor" id="triggerSkillBtn" type="button">
+        <span>⚡ Trigger Who Paid Skill</span>
+      </button>
     </header>
 
-    <section class="pool-cards" aria-label="Choose Your Super Bowl Pool">
-      <article class="pool-card card-standard">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">Standard Sheet</span>
-            <span class="card-price">$50 / Square</span>
+    <div class="workspace">
+      <!-- Left Schedule Rail -->
+      <aside class="chassis-panel">
+        <div class="section-bar">
+          <span>2026–2027 Slate</span>
+          <span style="color:var(--cyan);">Select Week</span>
+        </div>
+        <div class="slate-list" id="scheduleList"></div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main class="chassis-panel">
+        <div class="section-bar">
+          <span id="stageHeader">WEEK 15 — FALCONS @ COMMANDERS • WHO PAID LEDGER</span>
+          <span id="stageSub" style="color:var(--titanium-mid);">Sun, Dec 20, 2026 • $25/Sq</span>
+        </div>
+
+        <!-- Colorful Payment Channel Telemetry Strip -->
+        <section class="channel-grid">
+          <div class="telemetry-card zelle" id="zelleCard">
+            <span class="incoming-pill zelle-pill" id="zellePop">+$0 INCOMING</span>
+            <div class="ch-label">Zelle Channel</div>
+            <div class="ch-value" id="zelleTotal">$0</div>
+            <div class="ch-sub" id="zelleCount">0 Paid Squares</div>
           </div>
-          <h2 class="card-title">$1,000 Per Quarter</h2>
-          <p class="card-desc">
-            Four chances to win — pays out $1,000 at the end of Q1, Q2, Q3, and Q4.
-          </p>
-          <div class="prize-box">
-            <span class="prize-label">Payout Structure</span>
-            <span class="prize-value">$1,000 / Qtr</span>
+
+          <div class="telemetry-card cashapp" id="cashappCard">
+            <span class="incoming-pill cashapp-pill" id="cashappPop">+$0 INCOMING</span>
+            <div class="ch-label">Cash App Channel</div>
+            <div class="ch-value" id="cashappTotal">$0</div>
+            <div class="ch-sub" id="cashappCount">0 Paid Squares</div>
+          </div>
+
+          <div class="telemetry-card collected" id="collectedCard">
+            <div class="ch-label">Total Collected</div>
+            <div class="ch-value" id="collectedTotal">$0</div>
+            <div class="ch-sub" id="squaresClaimed">0 / 100 Squares Claimed</div>
+          </div>
+
+          <div class="telemetry-card outstanding" id="outstandingCard">
+            <div class="ch-label">Outstanding Balance</div>
+            <div class="ch-value" id="outstandingTotal">$0</div>
+            <div class="ch-sub" id="unpaidCount">0 Unpaid Squares</div>
+          </div>
+        </section>
+
+        <!-- 100-Square Matrix + Ledger Split -->
+        <div class="stage-split">
+          <div class="matrix-box">
+            <div class="matrix-title">
+              <span>100-Square Matrix</span>
+              <span style="color:var(--cyan);">Cyan=Paid</span>
+            </div>
+            <div class="matrix-grid" id="matrixGrid"></div>
+          </div>
+
+          <div>
+            <!-- Add / Scan Payment Entry Form -->
+            <form class="form-bar" id="addEntryForm">
+              <input type="text" id="playerName" placeholder="Full Name" required style="flex:1; min-width:130px;" />
+              <input type="text" id="playerHandle" placeholder="Handle" style="width:110px;" />
+              <input type="text" id="squareNums" placeholder="Squares (e.g. 12, 45 or 2)" required style="width:155px;" title="Enter comma-separated square numbers (1-100) OR a count like 2" />
+              <select id="payMethod">
+                <option value="Zelle">Zelle</option>
+                <option value="Cash App">Cash App</option>
+                <option value="Cash">Cash</option>
+                <option value="Apple Pay">Apple Pay</option>
+              </select>
+              <select id="payStatus">
+                <option value="PAID">PAID</option>
+                <option value="UNPAID">UNPAID</option>
+              </select>
+              <button type="submit" class="btn" style="border-color:var(--cyan); color:var(--cyan);">+ Scan / Add</button>
+            </form>
+
+            <div class="form-bar">
+              <input type="search" id="searchInput" placeholder="Search name, handle, or method..." style="flex:1; min-width:180px;" />
+              <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="PAID">Paid Only</option>
+                <option value="UNPAID">Unpaid Only</option>
+                <option value="ZELLE">Zelle Only</option>
+                <option value="CASHAPP">Cash App Only</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Player / Full Name</th>
+                    <th>Handle</th>
+                    <th>Squares</th>
+                    <th>Total Due</th>
+                    <th>Status</th>
+                    <th>Method</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <a class="btn-enter" href="./superbowl-standard-1000.html">Enter $1,000/Qtr Sheet →</a>
-      </article>
 
-      <article class="pool-card card-winner">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">Bonus Sheet</span>
-            <span class="card-price">$50 / Square</span>
-          </div>
-          <h2 class="card-title">Winner Takes It All</h2>
-          <p class="card-desc">
-            One final regulation score takes the entire $4,000 pot on a single square.
-          </p>
-          <div class="prize-box">
-            <span class="prize-label">Grand Prize</span>
-            <span class="prize-value">$4,000 Total</span>
+        <!-- Bottom Database Bar -->
+        <div class="footer-bar">
+          <span style="font-size:0.75rem; color:var(--cyan); font-weight:700;">● DATABASE SYNC: LOCALSTORAGE + JSON BACKUP</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn" id="openImportModalBtn" type="button">📥 Paste Claude Output</button>
+            <button class="btn" id="exportDbBtn" type="button">💾 Export JSON DB</button>
+            <label class="btn" style="cursor:pointer;">
+              📂 Load JSON DB
+              <input type="file" id="importFileInput" accept=".json" hidden />
+            </label>
           </div>
         </div>
-        <a class="btn-enter" href="./superbowl-winner-take-all.html">Enter Winner-Take-All →</a>
-      </article>
-    </section>
+      </main>
+    </div>
+  </div>
 
-    <footer class="hub-footer">
-      <span>Accepted: <strong style="color:#e2e8f0;">Cash App • Zelle • Cash</strong> • First Come, First Served</span>
-      <button type="button" class="btn-subtle" id="copyHubLinkBtn">📲 Copy Text Invite Link</button>
-    </footer>
-  </main>
+  <!-- Claude Output Sync Modal -->
+  <dialog id="pasteModal">
+    <h3 style="color:var(--cyan); text-transform:uppercase; letter-spacing:0.05em;">Sync "Who Paid" Skill Output</h3>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+      Paste pipe-separated lines: <code>Full Name | Handle | Squares | PAID/UNPAID | Zelle or Cash App</code>
+    </p>
+    <textarea id="bulkPasteArea" placeholder="John Gaines | JCG IV | 2 | PAID | Zelle&#10;Marcus Vance | BigMarc | 1 | UNPAID | Cash App"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn" id="closeModalBtn" type="button">Cancel</button>
+      <button class="btn-reactor" id="applyPasteBtn" type="button" style="padding:9px 16px;">Populate Ledger</button>
+    </div>
+  </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    (function () {
-      const toastEl = document.getElementById('toast');
-      let timer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(timer);
-        timer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    const SLATE = [
+      { id: "W15", label: "WEEK 15 • REG", title: "Falcons @ Commanders", date: "Sun, Dec 20, 2026 • 1:00 PM ET", venue: "Northwest Stadium", price: 25, type: "reg" },
+      { id: "W16", label: "WEEK 16 • PRIMETIME", title: "Commanders @ Vikings", date: "Sat, Dec 26, 2026 • 8:00 PM ET", venue: "U.S. Bank Stadium", price: 25, type: "reg" },
+      { id: "W17", label: "WEEK 17 • REG", title: "Commanders @ Jaguars", date: "Sun, Jan 3, 2027 • 1:00 PM ET", venue: "EverBank Stadium", price: 25, type: "reg" },
+      { id: "W18", label: "WEEK 18 • FINALE", title: "Cowboys @ Commanders", date: "Sun, Jan 10, 2027 • 1:00 PM ET", venue: "Northwest Stadium", price: 25, type: "reg" },
+      { id: "WC",  label: "PLAYOFFS • WILD CARD", title: "NFL Wild Card Weekend", date: "Jan 16–18, 2027", venue: "TBD", price: 50, type: "post" },
+      { id: "DIV", label: "PLAYOFFS • DIVISIONAL", title: "NFL Divisional Round", date: "Jan 23–24, 2027", venue: "TBD", price: 50, type: "post" },
+      { id: "CONF",label: "PLAYOFFS • CHAMPIONSHIP", title: "AFC & NFC Championships", date: "Sun, Jan 31, 2027", venue: "TBD", price: 50, type: "post" },
+      { id: "SBLXI_STD", label: "SUPER BOWL LXI • STANDARD", title: "AFC vs NFC ($1K/Qtr Pool)", date: "Sun, Feb 14, 2027 • 6:30 PM ET", venue: "SoFi Stadium", price: 50, type: "superbowl" },
+      { id: "SBLXI_WTA", label: "SUPER BOWL LXI • BONUS", title: "Winner Takes All ($4K Board)", date: "Sun, Feb 14, 2027 • 6:30 PM ET", venue: "SoFi Stadium", price: 50, type: "superbowl" }
+    ];
+
+    const DB_KEY = "lgtm_command_db_v2";
+    let db = JSON.parse(localStorage.getItem(DB_KEY) || "{}");
+    let activeWeekId = "W15";
+
+    function saveDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function normalizeChannel(method) {
+      const clean = (method || "").toLowerCase().replace(/[^a-z]/g, "");
+      if (clean.includes("zelle")) return "zelle";
+      if (clean.includes("cashapp")) return "cashapp";
+      return "other";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function triggerIncomingPop(channel, amount) {
+      if (!amount || amount <= 0) return;
+      if (channel === "zelle") {
+        const pill = document.getElementById("zellePop");
+        const card = document.getElementById("zelleCard");
+        pill.textContent = `+$${amount.toLocaleString()} INCOMING`;
+        pill.classList.add("show");
+        card.classList.remove("pop-flash");
+        void card.offsetWidth;
+        card.classList.add("pop-flash");
+        setTimeout(() => pill.classList.remove("show"), 4500);
+      } else if (channel === "cashapp") {
+        const pill = document.getElementById("cashappPop");
+        const card = document.getElementById("cashappCard");
+        pill.textContent = `+$${amount.toLocaleString()} INCOMING`;
+        pill.classList.add("show");
+        card.classList.remove("pop-flash");
+        void card.offsetWidth;
+        card.classList.add("pop-flash");
+        setTimeout(() => pill.classList.remove("show"), 4500);
       }
-      document.getElementById('copyHubLinkBtn').addEventListener('click', () => {
-        const msg = `Join Let's Get This Money — Super Bowl LXI Pools ($50/square)! Pick your board & lock your squares here: ${window.location.href}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(() => showToast('Invite text & link copied!')).catch(() => showToast('Copy ready: ' + window.location.href));
+    }
+
+    function parseSquaresInput(rawStr, existingEntries) {
+      const taken = new Set();
+      existingEntries.forEach(e => (e.squareList || []).forEach(n => taken.add(n)));
+
+      const parts = String(rawStr).split(",").map(s => Number(s.trim())).filter(n => !isNaN(n) && n > 0);
+      if (parts.length === 1 && !String(rawStr).includes(",") && parts[0] <= 25 && taken.has(parts[0])) {
+        // Treat as count if square already taken
+        const list = [];
+        for (let i = 1; i <= 100 && list.length < parts[0]; i++) {
+          if (!taken.has(i)) list.push(i);
+        }
+        return list;
+      }
+      if (parts.length === 1 && !String(rawStr).includes(",") && parts[0] <= 10) {
+        // If user entered a small count like "2" or "4" without commas, auto-assign next open squares
+        const count = parts[0];
+        const list = [];
+        for (let i = 1; i <= 100 && list.length < count; i++) {
+          if (!taken.has(i)) list.push(i);
+        }
+        return list;
+      }
+      return parts.filter(n => n >= 1 && n <= 100);
+    }
+
+    function renderSchedule() {
+      const list = document.getElementById("scheduleList");
+      list.innerHTML = "";
+      SLATE.forEach(item => {
+        const entries = db[item.id] || [];
+        const paidSq = entries.filter(e => e.status === "PAID").reduce((sum, e) => sum + e.squares, 0);
+        const btn = document.createElement("button");
+        btn.className = `slate-card ${item.type} ${item.id === activeWeekId ? "active" : ""}`;
+        btn.innerHTML = `
+          <div class="top-meta">
+            <span>${item.label}</span>
+            <span>${paidSq}/100 PAID</span>
+          </div>
+          <div class="game-title">${item.title}</div>
+          <div class="game-sub">${item.date}</div>
+        `;
+        btn.onclick = () => {
+          activeWeekId = item.id;
+          renderAll();
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function renderMatrix(entries) {
+      const grid = document.getElementById("matrixGrid");
+      grid.innerHTML = "";
+      const statusMap = {};
+      entries.forEach(e => {
+        (e.squareList || []).forEach(num => {
+          statusMap[num] = e.status;
+        });
+      });
+
+      for (let i = 1; i <= 100; i++) {
+        const cell = document.createElement("div");
+        cell.className = "sq-cell";
+        if (statusMap[i] === "PAID") cell.classList.add("paid");
+        else if (statusMap[i] === "UNPAID") cell.classList.add("unpaid");
+        cell.textContent = i;
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderStage() {
+      const week = SLATE.find(w => w.id === activeWeekId);
+      const entries = db[activeWeekId] || [];
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filter = document.getElementById("statusFilter").value;
+
+      document.getElementById("stageHeader").textContent = `${week.label} — ${week.title} • WHO PAID LEDGER`;
+      document.getElementById("stageSub").textContent = `${week.date} • $${week.price}/Sq`;
+
+      let zelleSq = 0;
+      let cashappSq = 0;
+      let paidSq = 0;
+      let unpaidSq = 0;
+
+      entries.forEach(e => {
+        const sq = Number(e.squares) || 0;
+        const ch = normalizeChannel(e.method);
+        if (e.status === "PAID") {
+          paidSq += sq;
+          if (ch === "zelle") zelleSq += sq;
+          if (ch === "cashapp") cashappSq += sq;
         } else {
-          const ta = document.createElement('textarea');
-          ta.value = msg; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); showToast('Invite text & link copied!'); } catch (e) { showToast('Copy failed.'); }
-          document.body.removeChild(ta);
+          unpaidSq += sq;
         }
       });
-    })();
+
+      document.getElementById("zelleTotal").textContent = `$${(zelleSq * week.price).toLocaleString()}`;
+      document.getElementById("zelleCount").textContent = `${zelleSq} Paid Squares`;
+
+      document.getElementById("cashappTotal").textContent = `$${(cashappSq * week.price).toLocaleString()}`;
+      document.getElementById("cashappCount").textContent = `${cashappSq} Paid Squares`;
+
+      document.getElementById("collectedTotal").textContent = `$${(paidSq * week.price).toLocaleString()}`;
+      document.getElementById("squaresClaimed").textContent = `${paidSq + unpaidSq} / 100 Squares Claimed`;
+
+      document.getElementById("outstandingTotal").textContent = `$${(unpaidSq * week.price).toLocaleString()}`;
+      document.getElementById("unpaidCount").textContent = `${unpaidSq} Unpaid Squares`;
+
+      renderMatrix(entries);
+
+      const tbody = document.getElementById("ledgerBody");
+      tbody.innerHTML = "";
+
+      const filtered = entries.filter(e => {
+        const ch = normalizeChannel(e.method);
+        if (filter === "PAID" && e.status !== "PAID") return false;
+        if (filter === "UNPAID" && e.status !== "UNPAID") return false;
+        if (filter === "ZELLE" && ch !== "zelle") return false;
+        if (filter === "CASHAPP" && ch !== "cashapp") return false;
+        if (!query) return true;
+        return (
+          e.name.toLowerCase().includes(query) ||
+          (e.handle || "").toLowerCase().includes(query) ||
+          (e.method || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:22px;">No records for ${week.title}. Scan a Zelle/Cash App payment above or trigger Claude's Who Paid skill.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(entry => {
+        const tr = document.createElement("tr");
+        const due = entry.squares * week.price;
+        const ch = normalizeChannel(entry.method);
+        const sqDisplay = entry.squareList && entry.squareList.length
+          ? `${entry.squares} (${entry.squareList.join(", ")})`
+          : entry.squares;
+
+        tr.innerHTML = `
+          <td><strong>${entry.name}</strong></td>
+          <td style="color:var(--cyan);">${entry.handle || "—"}</td>
+          <td>${sqDisplay}</td>
+          <td><strong>$${due.toLocaleString()}</strong></td>
+          <td><span class="status-badge ${entry.status === "PAID" ? "paid" : "unpaid"}" data-toggle="${entry.id}">${entry.status}</span></td>
+          <td><span class="method-tag ${ch}">${entry.method || "—"}</span></td>
+          <td><button class="btn" style="padding:4px 9px; font-size:0.75rem;" data-del="${entry.id}">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-toggle]").forEach(badge => {
+        badge.onclick = () => {
+          const item = db[activeWeekId].find(x => x.id === badge.dataset.toggle);
+          if (!item) return;
+          const becomingPaid = item.status !== "PAID";
+          item.status = becomingPaid ? "PAID" : "UNPAID";
+          saveDb();
+          renderAll();
+          if (becomingPaid) {
+            triggerIncomingPop(normalizeChannel(item.method), item.squares * week.price);
+          }
+        };
+      });
+
+      tbody.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => {
+          db[activeWeekId] = db[activeWeekId].filter(x => x.id !== btn.dataset.del);
+          saveDb();
+          renderAll();
+        };
+      });
+    }
+
+    function renderAll() {
+      renderSchedule();
+      renderStage();
+    }
+
+    document.getElementById("addEntryForm").onsubmit = e => {
+      e.preventDefault();
+      if (!db[activeWeekId]) db[activeWeekId] = [];
+      const week = SLATE.find(w => w.id === activeWeekId);
+      const rawSq = document.getElementById("squareNums").value;
+      const sqList = parseSquaresInput(rawSq, db[activeWeekId]);
+      const count = sqList.length || Math.max(1, Number(rawSq) || 1);
+      const method = document.getElementById("payMethod").value;
+      const status = document.getElementById("payStatus").value;
+
+      db[activeWeekId].push({
+        id: crypto.randomUUID(),
+        name: document.getElementById("playerName").value.trim(),
+        handle: document.getElementById("playerHandle").value.trim(),
+        squares: count,
+        squareList: sqList,
+        method,
+        status
+      });
+
+      saveDb();
+      e.target.reset();
+      renderAll();
+
+      if (status === "PAID") {
+        triggerIncomingPop(normalizeChannel(method), count * week.price);
+      }
+      showToast(`Logged ${count} square(s) via ${method}`);
+    };
+
+    document.getElementById("searchInput").oninput = renderStage;
+    document.getElementById("statusFilter").onchange = renderStage;
+
+    // Trigger Claude "Who Paid" Skill
+    document.getElementById("triggerSkillBtn").onclick = async () => {
+      const week = SLATE.find(w => w.id === activeWeekId);
+      const prompt = `Run my "Who Paid" skill for ${week.label} (${week.title} - ${week.date}). Output the final reconciled list formatted strictly as pipe-separated lines: Full Name | Handle | Squares | PAID or UNPAID | Zelle or Cash App`;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast("Prompt copied! Opening Claude...");
+      } catch {
+        showToast("Opening Claude...");
+      }
+      window.open("https://claude.ai/new", "_blank", "noopener");
+    };
+
+    // Paste Modal
+    const modal = document.getElementById("pasteModal");
+    document.getElementById("openImportModalBtn").onclick = () => modal.showModal();
+    document.getElementById("closeModalBtn").onclick = () => modal.close();
+
+    document.getElementById("applyPasteBtn").onclick = () => {
+      const raw = document.getElementById("bulkPasteArea").value.trim();
+      if (!raw) return;
+      if (!db[activeWeekId]) db[activeWeekId] = [];
+      const week = SLATE.find(w => w.id === activeWeekId);
+      let addedZelle = 0;
+      let addedCashApp = 0;
+
+      raw.split("\n").forEach(line => {
+        const parts = line.split("|").map(s => s.trim());
+        if (!parts[0]) return;
+        const sqList = parseSquaresInput(parts[2] || "1", db[activeWeekId]);
+        const count = sqList.length || Math.max(1, Number(parts[2]) || 1);
+        const status = (parts[3] || "UNPAID").toUpperCase() === "PAID" ? "PAID" : "UNPAID";
+        const method = parts[4] || "Zelle";
+
+        db[activeWeekId].push({
+          id: crypto.randomUUID(),
+          name: parts[0],
+          handle: parts[1] || "",
+          squares: count,
+          squareList: sqList,
+          status,
+          method
+        });
+
+        if (status === "PAID") {
+          const ch = normalizeChannel(method);
+          if (ch === "zelle") addedZelle += count * week.price;
+          if (ch === "cashapp") addedCashApp += count * week.price;
+        }
+      });
+
+      saveDb();
+      document.getElementById("bulkPasteArea").value = "";
+      modal.close();
+      renderAll();
+      if (addedZelle > 0) triggerIncomingPop("zelle", addedZelle);
+      if (addedCashApp > 0) triggerIncomingPop("cashapp", addedCashApp);
+      showToast("Dashboard populated!");
+    };
+
+    // Export & Import JSON DB
+    document.getElementById("exportDbBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `lets-get-this-money-db-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+
+    document.getElementById("importFileInput").onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          db = JSON.parse(ev.target.result);
+          saveDb();
+          renderAll();
+          showToast("Database restored from JSON");
+        } catch {
+          showToast("Invalid JSON database file");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    renderAll();
   </script>
 </body>
 </html>
