@@ -438,8 +438,9 @@
           if (!sqRes.ok) { await fetchRemoteState(true); showToast(`Square #${sqNum} was just taken. Pick another.`, 'error'); return false; }
           const cRes = await fetch(getFirebaseEndpoint(`/contacts/${sqNum}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(contactEntries[sqNum]) });
           if (!cRes.ok) throw new Error('Contact save failed');
-          sendToNotion(contactEntries[sqNum]);
         }
+        const sentKeys = Object.keys(contactEntries);
+        if (sentKeys.length) sendToNotion(Object.assign({}, contactEntries[sentKeys[0]], { square: sentKeys.join(',') }));
         return true;
       }
       function sendToNotion(entry) {
