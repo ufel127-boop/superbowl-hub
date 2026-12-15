@@ -3,5 +3,5 @@
 // Security comes from the Realtime Database rules and the commissioner sign-in.
 window.LGTM_FIREBASE = {
   databaseURL: 'https://super-bowl-xli-default-rtdb.firebaseio.com',
-  apiKey: 'PASTE_WEB_API_KEY_HERE'
+  apiKey: 'AIzaSyBpora3vgbUNH1_p75B3ewxdv9CHSg_u40'
 };
