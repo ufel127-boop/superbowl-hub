@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Get This Money | Super Bowl LXI Pools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #040711;
+      --silver-bright: #f8fafc;
+      --silver-mid: #cbd5e1;
+      --silver-deep: #475569;
+      --crimson-glow: rgba(185, 28, 28, 0.35);
+      --emerald-glow: rgba(16, 185, 129, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(248, 250, 252, 0.12) 0%, rgba(139, 21, 30, 0.16) 36%, transparent 72%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(185, 28, 28, 0.1), transparent 45%),
+        linear-gradient(180deg, #070c1a 0%, #03060d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      perspective: 1200px;
+    }
+
+    .hub-wrap {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* 3D Stadium Cover Hero with banner.jpg */
+    .cover-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1.5px solid rgba(203, 213, 225, 0.45);
+      background:
+        linear-gradient(180deg, rgba(6, 10, 22, 0.52) 0%, rgba(4, 7, 17, 0.88) 100%),
+        url('./banner.jpg') center/cover no-repeat;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(203, 213, 225, 0.1),
+        inset 0 1px 0 rgba(248, 250, 252, 0.35);
+      padding: 46px 26px 34px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(139, 21, 30, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(248, 250, 252, 0.5);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silver-bright);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .cover-title {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 78%, #475569 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.9));
+    }
+
+    .cover-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .meta-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(5, 8, 17, 0.82);
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      backdrop-filter: blur(10px);
+    }
+
+    .meta-bar span strong { color: var(--silver-bright); }
+
+    .pool-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 740px) {
+      .pool-cards { grid-template-columns: 1fr; }
+    }
+
+    .pool-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 26px 24px 24px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-standard {
+      background: linear-gradient(155deg, rgba(110, 16, 26, 0.52) 0%, rgba(12, 20, 42, 0.92) 55%, rgba(6, 10, 22, 0.96) 100%);
+      border: 1.5px solid rgba(203, 213, 225, 0.38);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), 0 0 30px var(--crimson-glow), inset 0 1px 0 rgba(248, 250, 252, 0.28);
+    }
+
+    .card-standard:hover {
+      transform: translateY(-6px) rotateX(2deg);
+      border-color: var(--silver-bright);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9), 0 0 42px rgba(185, 28, 28, 0.45);
+    }
+
+    .card-winner {
+      background: linear-gradient(155deg, rgba(11, 92, 56, 0.52) 0%, rgba(9, 28, 24, 0.92) 55%, rgba(5, 12, 14, 0.96) 100%);
+      border: 1.5px solid rgba(203, 213, 225, 0.38);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), 0 0 30px var(--emerald-glow), inset 0 1px 0 rgba(248, 250, 252, 0.28);
+    }
+
+    .card-winner:hover {
+      transform: translateY(-6px) rotateX(2deg);
+      border-color: var(--silver-bright);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9), 0 0 42px rgba(16, 185, 129, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-badge {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(5, 8, 17, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.45);
+      color: var(--silver-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .card-title {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 58%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .prize-box {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(4, 7, 15, 0.78);
+      border: 1px solid rgba(203, 213, 225, 0.3);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .prize-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .prize-value {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--silver-bright);
+    }
+
+    .btn-enter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #090d16;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(203, 213, 225, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(203, 213, 225, 0.4);
+    }
+
+    .hub-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(10, 17, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-subtle {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.5);
+      color: var(--silver-bright);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: rgba(10, 17, 36, 0.96);
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="hub-wrap">
+    <header class="cover-hero">
+      <div class="hero-inner">
+        <span class="top-ribbon">Super Bowl LXI • Football Squares</span>
+        <h1 class="cover-title">Let's Get This Money</h1>
+        <p class="cover-sub">Sunday, February 14, 2027 • 6:30 PM ET</p>
+        <div class="meta-bar">
+          <span><strong>$50</strong> Per Square</span>
+          <span>•</span>
+          <span>Payment Due: <strong>Feb 7, 2027</strong></span>
+          <span>•</span>
+          <span><strong>No Overtime</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="pool-cards" aria-label="Choose Your Super Bowl Pool">
+      <article class="pool-card card-standard">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Standard Sheet</span>
+            <span class="card-price">$50 / Square</span>
+          </div>
+          <h2 class="card-title">$1,000 Per Quarter</h2>
+          <p class="card-desc">
+            Four chances to win — pays out $1,000 at the end of Q1, Q2, Q3, and Q4.
+          </p>
+          <div class="prize-box">
+            <span class="prize-label">Payout Structure</span>
+            <span class="prize-value">$1,000 / Qtr</span>
+          </div>
+        </div>
+        <a class="btn-enter" href="./superbowl-standard-1000.html">Enter $1,000/Qtr Sheet →</a>
+      </article>
+
+      <article class="pool-card card-winner">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Bonus Sheet</span>
+            <span class="card-price">$50 / Square</span>
+          </div>
+          <h2 class="card-title">Winner Takes It All</h2>
+          <p class="card-desc">
+            One final regulation score takes the entire $4,000 pot on a single square.
+          </p>
+          <div class="prize-box">
+            <span class="prize-label">Grand Prize</span>
+            <span class="prize-value">$4,000 Total</span>
+          </div>
+        </div>
+        <a class="btn-enter" href="./superbowl-winner-take-all.html">Enter Winner-Take-All →</a>
+      </article>
+    </section>
+
+    <footer class="hub-footer">
+      <span>Accepted: <strong style="color:#e2e8f0;">Cash App • Zelle • Cash</strong> • First Come, First Served</span>
+      <button type="button" class="btn-subtle" id="copyHubLinkBtn">📲 Copy Text Invite Link</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let timer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+      document.getElementById('copyHubLinkBtn').addEventListener('click', () => {
+        const msg = `Join Let's Get This Money — Super Bowl LXI Pools ($50/square)! Pick your board & lock your squares here: ${window.location.href}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showToast('Invite text & link copied!')).catch(() => showToast('Copy ready: ' + window.location.href));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = msg; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('Invite text & link copied!'); } catch (e) { showToast('Copy failed.'); }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

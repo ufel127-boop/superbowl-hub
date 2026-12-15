@@ -1,0 +1,28 @@
+{
+  "campaign": "Let's Get This Money - Super Bowl LXI",
+  "gameDate": "2027-02-14T18:30:00-05:00",
+  "paymentDeadline": "2027-02-07",
+  "entryFeePerSquare": 50,
+  "overtimeIncluded": false,
+  "acceptedPaymentMethods": ["Cash App", "Zelle", "Cash"],
+  "firebaseUrl": "https://super-bowl-xli-default-rtdb.firebaseio.com",
+  "commissionerPhone": "",
+  "pools": [
+    {
+      "id": "sb_lxi_standard_1000",
+      "title": "$1,000 Per Quarter — Standard 100-Square Pool",
+      "file": "superbowl-standard-1000.html",
+      "payoutType": "quarterly",
+      "payoutPerQuarter": 1000,
+      "totalPot": 4000
+    },
+    {
+      "id": "sb_lxi_winner_take_all_4000",
+      "title": "The Winner Takes It All — $4,000 Grand Prize",
+      "file": "superbowl-winner-take-all.html",
+      "payoutType": "winner_take_all",
+      "grandPrize": 4000,
+      "totalPot": 4000
+    }
+  ]
+}

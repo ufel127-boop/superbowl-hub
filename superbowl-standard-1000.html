@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Get This Money | Super Bowl LXI — $1,000/Quarter Pool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050811;
+      --bg-navy: #0a1124;
+      --bg-card: rgba(13, 21, 42, 0.72);
+      --bg-card-strong: rgba(10, 17, 36, 0.9);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(203, 213, 225, 0.45);
+      --gold-bright: #f8fafc;
+      --gold-mid: #cbd5e1;
+      --gold-deep: #64748b;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --shadow-3d: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      background: linear-gradient(180deg, rgba(7, 11, 24, 0.84) 0%, rgba(5, 8, 17, 0.94) 100%), url('./standard-bg.png') center/cover fixed no-repeat;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .app-shell { max-width: 1360px; margin: 0 auto; padding: 16px 14px 56px; }
+    .hero-card {
+      position: relative; overflow: hidden; border-radius: 22px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(139, 21, 30, 0.55) 0%, rgba(8, 13, 28, 0.9) 100%), url('./standard-bg.png') center top/cover no-repeat;
+      box-shadow: var(--shadow-3d); padding: 24px 20px 20px; margin-bottom: 18px;
+      backdrop-filter: blur(18px);
+    }
+    .hero-backdrop-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.48; }
+    .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
+    .hero-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-ribbon {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(139, 21, 30, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border-gold); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-bright);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border-glass);
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .sync-dot.live { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation: pulseDot 2s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.25); } }
+    .hero-title {
+      font-family: 'Oswald', 'Inter', sans-serif; font-size: clamp(1.75rem, 4.2vw, 3rem);
+      font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 28%, #cbd5e1 62%, #64748b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+    }
+    .hero-subtitle { font-size: clamp(0.9rem, 1.8vw, 1.05rem); color: #cbd5e1; max-width: 780px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 4px; }
+    .kpi-box {
+      background: rgba(8, 13, 28, 0.72); border: 1px solid var(--border-glass);
+      border-top: 1px solid rgba(248, 250, 252, 0.28); border-radius: 14px;
+      padding: 11px 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    .kpi-value { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: #94a3b8; margin-top: 1px; }
+    .main-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start; }
+    @media (max-width: 1024px) { .main-layout { grid-template-columns: 1fr; } }
+    .glass-panel {
+      background: var(--bg-card); border: 1px solid var(--border-glass);
+      border-top: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px;
+      box-shadow: var(--shadow-3d); backdrop-filter: blur(18px); padding: 18px;
+    }
+    .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .panel-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.02em; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none; color: #fff;
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+    .btn-gold {
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 55%, #475569 100%);
+      color: #090d16; border-color: rgba(248, 250, 252, 0.65);
+      box-shadow: 0 8px 22px rgba(203, 213, 225, 0.28);
+    }
+    .btn-gold:hover { box-shadow: 0 10px 26px rgba(203, 213, 225, 0.42); transform: translateY(-1px); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.72); border-color: var(--border-glass); color: #e2e8f0; }
+    .btn-ghost:hover { background: rgba(30, 41, 59, 0.85); border-color: rgba(255, 255, 255, 0.25); }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 12px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+    .sw-open { background: rgba(15, 23, 42, 0.85); }
+    .sw-selected { background: rgba(226, 232, 240, 0.25); border-color: #e2e8f0; box-shadow: 0 0 8px rgba(226, 232, 240, 0.45); }
+    .sw-pending { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; }
+    .sw-paid { background: rgba(16, 185, 129, 0.22); border-color: #10b981; }
+    .grid-scroll-wrap { overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .pool-board { min-width: 680px; display: grid; grid-template-columns: 54px repeat(10, minmax(56px, 1fr)); gap: 5px; }
+    .axis-corner {
+      background: linear-gradient(135deg, rgba(203, 213, 225, 0.2), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border-gold); border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--gold-bright);
+      letter-spacing: 0.04em; padding: 4px; text-align: center;
+    }
+    .axis-cell {
+      background: rgba(139, 21, 30, 0.85); border: 1px solid rgba(203, 213, 225, 0.35);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--gold-bright);
+      min-height: 42px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .square-btn {
+      position: relative; min-height: 62px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(160deg, rgba(19, 30, 58, 0.85), rgba(9, 15, 31, 0.95));
+      color: var(--text-main); padding: 5px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      text-align: center; overflow: hidden;
+    }
+    .square-btn:hover:not(.taken) { transform: translateY(-2px); border-color: rgba(226, 232, 240, 0.7); box-shadow: 0 6px 16px rgba(203, 213, 225, 0.22); }
+    .square-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+    .square-btn.selected {
+      background: linear-gradient(160deg, rgba(226, 232, 240, 0.26), rgba(161, 98, 7, 0.32));
+      border-color: #e2e8f0; box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.5), 0 8px 20px rgba(226, 232, 240, 0.25);
+    }
+    .square-btn.taken { cursor: not-allowed; }
+    .square-btn.taken.status-pending { background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.95)); border-color: rgba(245, 158, 11, 0.55); }
+    .square-btn.taken.status-paid { background: linear-gradient(160deg, rgba(16, 185, 129, 0.2), rgba(10, 22, 34, 0.95)); border-color: rgba(16, 185, 129, 0.6); }
+    .square-btn.shake { animation: shakeGuard 0.36s ease; }
+    @keyframes shakeGuard { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-3px); } }
+    .sq-num { font-size: 10px; font-weight: 700; color: var(--text-muted); align-self: flex-start; line-height: 1; }
+    .square-btn.selected .sq-num { color: var(--gold-bright); }
+    .sq-name { font-size: 11px; font-weight: 700; line-height: 1.15; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 2px 0; }
+    .sq-status { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 5px; border-radius: 4px; }
+    .sq-status.open { color: #64748b; }
+    .sq-status.pick { background: rgba(226, 232, 240, 0.22); color: #f8fafc; }
+    .sq-status.pending { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .sq-status.paid { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .form-group { margin-bottom: 13px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; letter-spacing: 0.02em; }
+    .form-input, .form-select {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 11, 24, 0.85); color: #fff; font-size: 14px; font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--gold-mid); box-shadow: 0 0 0 3px rgba(203, 213, 225, 0.18); }
+    .selected-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; padding: 8px;
+      border-radius: 11px; background: rgba(7, 11, 24, 0.65); border: 1px dashed rgba(203, 213, 225, 0.35); align-items: center;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(226, 232, 240, 0.2); border: 1px solid rgba(226, 232, 240, 0.55);
+      color: var(--gold-bright); font-size: 12px; font-weight: 700;
+    }
+    .chip button { background: none; border: none; color: var(--gold-bright); cursor: pointer; font-weight: 900; font-size: 13px; line-height: 1; }
+    .summary-box {
+      background: rgba(8, 13, 28, 0.85); border: 1px solid var(--border-gold); border-radius: 13px;
+      padding: 12px 14px; margin: 14px 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .rules-box {
+      margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--text-muted);
+    }
+    .rules-box ul { padding-left: 16px; margin-top: 5px; }
+    .rules-box li { margin-bottom: 3px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120px);
+      z-index: 90; max-width: 92vw; padding: 12px 18px; border-radius: 14px;
+      background: rgba(10, 17, 36, 0.96); border: 1px solid var(--border-gold); color: #fff;
+      font-size: 13px; font-weight: 600; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s ease, opacity 0.25s ease; opacity: 0; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { border-color: var(--crimson); background: rgba(45, 12, 18, 0.96); color: #fecaca; }
+    .toast.success { border-color: var(--emerald); background: rgba(6, 40, 30, 0.96); color: #a7f3d0; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 6, 14, 0.78); backdrop-filter: blur(8px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 500px; background: var(--bg-card-strong); border: 1px solid var(--border-gold);
+      border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--gold-bright); }
+    .close-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-glass); color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+    .receipt-box { background: rgba(5, 8, 17, 0.8); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 14px; font-size: 13px; margin-bottom: 14px; white-space: pre-line; }
+    .roster-list { max-height: 220px; overflow-y: auto; border: 1px solid var(--border-glass); border-radius: 12px; margin-top: 10px; }
+    .roster-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }
+    .roster-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-card">
+      
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="brand-ribbon">Let's Get This Money • Super Bowl LXI</div>
+          <div class="sync-pill" id="syncStatusPill">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncStatusText">Local Mode (Device Sync)</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="hero-title">$1,000 Per Quarter — Standard 100-Square Pool</h1>
+          <p class="hero-subtitle">Tap any open square or type your numbers in the sign-up sheet. First come, first served — once submitted, your square locks in live with your name.</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="kpi-label">Entry Fee</div><div class="kpi-value">$50 / Square</div><div class="kpi-sub">Cash App • Zelle • Cash</div></div>
+          <div class="kpi-box"><div class="kpi-label">Payout Structure</div><div class="kpi-value">$1,000 / Qtr</div><div class="kpi-sub">Q1 • Q2 • Q3 • Q4 ($4,000 Total)</div></div>
+          <div class="kpi-box"><div class="kpi-label">Squares Claimed</div><div class="kpi-value" id="claimedCount">0 / 100</div><div class="kpi-sub" id="openCountSub">100 squares open</div></div>
+          <div class="kpi-box"><div class="kpi-label">Payment Deadline</div><div class="kpi-value">Feb 7, 2027</div><div class="kpi-sub">Game: Feb 14, 2027 • No OT</div></div>
+        </div>
+      </div>
+    </header>
+    <main class="main-layout">
+      <section class="glass-panel">
+        <div class="panel-header">
+          <div class="panel-title"><span>10×10 Live Pool Grid</span></div>
+          <div class="toolbar-actions">
+            <a class="btn btn-ghost" href="./index.html">← Hub</a>
+            <button type="button" class="btn btn-ghost" id="refreshBtn">↻ Sync Now</button>
+            <button type="button" class="btn btn-ghost" id="shareLinkBtn">📲 Copy Text Link</button>
+            <button type="button" class="btn btn-ghost" id="adminBtn">🔐 Commissioner</button>
+          </div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-item"><span class="legend-swatch sw-open"></span> Open ($50)</div>
+          <div class="legend-item"><span class="legend-swatch sw-selected"></span> Your Selection</div>
+          <div class="legend-item"><span class="legend-swatch sw-pending"></span> Locked (Pending Pay)</div>
+          <div class="legend-item"><span class="legend-swatch sw-paid"></span> Locked (Paid)</div>
+        </div>
+        <div class="grid-scroll-wrap"><div class="pool-board" id="poolBoard" role="grid" aria-label="Super Bowl LXI 100-Square Grid"></div></div>
+      </section>
+      <aside class="glass-panel">
+        <div class="panel-header"><div class="panel-title">Player Sign-Up Sheet</div></div>
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="playerName">Full Name or Nickname *</label>
+            <input class="form-input" id="playerName" type="text" maxlength="24" placeholder="e.g. Marcus T." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerPhone">Mobile Number (for winner & receipt alerts) *</label>
+            <input class="form-input" id="playerPhone" type="tel" maxlength="20" placeholder="e.g. 301-555-0192" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerEmail">Email Address *</label>
+            <input class="form-input" id="playerEmail" type="email" maxlength="60" placeholder="e.g. marcus@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="squareInput">Type Square Numbers (1–100) or Tap Grid</label>
+            <div style="display:flex; gap:8px;">
+              <input class="form-input" id="squareInput" type="text" placeholder="e.g. 14, 27, 88" />
+              <button type="button" class="btn btn-ghost" id="applyNumbersBtn">Add</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Selected Squares (<span id="selectedBadge">0</span>)</label>
+            <div class="selected-chips" id="selectedChips"><span style="font-size:12px; color:#64748b;">Tap open squares on the grid or enter numbers above.</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="paymentMethod">Payment Method *</label>
+            <select class="form-select" id="paymentMethod">
+              <option value="Cash App">Cash App</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+          <div class="summary-box">
+            <div>
+              <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; font-weight:700;">Total Due</div>
+              <div style="font-size:1.35rem; font-weight:900; color:#f8fafc;" id="totalDueText">$0</div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clearPickBtn" style="padding:7px 10px; font-size:12px;">Clear</button>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; padding:12px; font-size:14px;">🔒 Lock In My Square(s)</button>
+        </form>
+        <div class="rules-box">
+          <strong style="color:#e2e8f0;">Pool Rules & Guardrails</strong>
+          <ul>
+            <li><strong>First Come, First Served:</strong> Taken squares lock immediately and cannot be overwritten.</li>
+            <li><strong>Payouts:</strong> $1,000 each at end of Q1, Q2, Q3, and Q4 (No Overtime).</li>
+            <li><strong>Deadline:</strong> Payment due by <strong>Feb 7, 2027</strong> or unpaid squares are forfeited.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">✅ Square(s) Locked In!</div>
+        <button type="button" class="close-btn" id="closeReceiptBtn" aria-label="Close">×</button>
+      </div>
+      <div class="receipt-box" id="receiptText"></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a class="btn btn-emerald" id="smsCommissionerLink" href="#">📲 Text Confirmation to Commissioner</a>
+        <button type="button" class="btn btn-ghost" id="copyReceiptBtn">📋 Copy Receipt</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🔐 Commissioner Control Panel</div>
+        <button type="button" class="close-btn" id="closeAdminBtn" aria-label="Close">×</button>
+      </div>
+      <div id="adminLockView">
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">Enter Commissioner PIN (default: <code>2027</code>) to manage payments, draw numbers, or connect live sync.</p>
+        <div style="display:flex; gap:8px;">
+          <input class="form-input" id="adminPinInput" type="password" placeholder="Enter PIN" />
+          <button type="button" class="btn btn-gold" id="unlockAdminBtn">Unlock</button>
+        </div>
+      </div>
+      <div id="adminPanelView" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="firebaseUrlInput">Free Live Sync URL (Firebase Realtime DB)</label>
+          <div style="display:flex; gap:8px;">
+            <input class="form-input" id="firebaseUrlInput" type="url" placeholder="https://your-pool-default-rtdb.firebaseio.com" />
+            <button type="button" class="btn btn-gold" id="saveSyncBtn">Connect</button>
+          </div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:4px;">When connected, all players see live square locks across every phone in real time.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="commPhoneInput">Commissioner SMS Number (for player receipts)</label>
+          <input class="form-input" id="commPhoneInput" type="tel" placeholder="e.g. 3015550100" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button type="button" class="btn btn-gold" id="drawNumbersBtn">🎲 Draw 0–9 Numbers</button>
+          <button type="button" class="btn btn-ghost" id="exportCsvBtn">⬇ Export CSV</button>
+          <button type="button" class="btn btn-danger" id="resetBoardBtn">🗑 Reset Board</button>
+        </div>
+        <div class="form-label">Claimed Squares Roster (Tap to Toggle Paid / Release)</div>
+        <div class="roster-list" id="adminRosterList"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const POOL_ID = 'sb_lxi_standard_1000';
+      const SQUARE_PRICE = 50;
+      const STORAGE_KEY = 'lgtm_pool_' + POOL_ID;
+      const SYNC_KEY = 'lgtm_sync_cfg_' + POOL_ID;
+      const ADMIN_PIN = '2027';
+      const DEFAULT_SYNC_CONFIG = { firebaseUrl: 'https://super-bowl-xli-default-rtdb.firebaseio.com', commissionerPhone: '' };
+      let syncConfig = loadSyncConfig();
+      let boardState = loadLocalBoard();
+      let selectedSquares = new Set();
+      let channel = null;
+      try {
+        channel = new BroadcastChannel('lgtm_channel_' + POOL_ID);
+        channel.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'STATE_UPDATE') { boardState = ev.data.state; reconcileSelection(); renderAll(); }
+        };
+      } catch (e) {}
+      const poolBoard = document.getElementById('poolBoard');
+      const claimedCountEl = document.getElementById('claimedCount');
+      const openCountSubEl = document.getElementById('openCountSub');
+      const selectedBadgeEl = document.getElementById('selectedBadge');
+      const selectedChipsEl = document.getElementById('selectedChips');
+      const totalDueTextEl = document.getElementById('totalDueText');
+      const squareInputEl = document.getElementById('squareInput');
+      const playerNameEl = document.getElementById('playerName');
+      const playerPhoneEl = document.getElementById('playerPhone');
+      const playerEmailEl = document.getElementById('playerEmail');
+      const paymentMethodEl = document.getElementById('paymentMethod');
+      const toastEl = document.getElementById('toast');
+      const syncDotEl = document.getElementById('syncDot');
+      const syncStatusTextEl = document.getElementById('syncStatusText');
+      function defaultBoardState() { return { cols: ['?','?','?','?','?','?','?','?','?','?'], rows: ['?','?','?','?','?','?','?','?','?','?'], squares: {} }; }
+      function loadSyncConfig() { try { const s = localStorage.getItem(SYNC_KEY); if (s) return Object.assign({}, DEFAULT_SYNC_CONFIG, JSON.parse(s)); } catch (e) {} return Object.assign({}, DEFAULT_SYNC_CONFIG); }
+      function saveSyncConfig() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig)); } catch (e) {} }
+      function loadLocalBoard() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) { const p = JSON.parse(r); if (p && p.squares) return p; } } catch (e) {} return defaultBoardState(); }
+      function saveLocalBoard() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(boardState)); } catch (e) {} if (channel) { try { channel.postMessage({ type: 'STATE_UPDATE', state: boardState }); } catch (e) {} } }
+      let toastTimer = null;
+      function showToast(msg, type = 'info') {
+        toastEl.textContent = msg;
+        toastEl.className = 'toast show ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 3600);
+      }
+      function getFirebaseEndpoint(path = '') { if (!syncConfig.firebaseUrl) return null; return `${syncConfig.firebaseUrl.replace(/\/+$/, '')}/${POOL_ID}${path}.json`; }
+      async function fetchRemoteState(silent = true) {
+        const url = getFirebaseEndpoint('');
+        if (!url) { updateSyncBadge(false); return false; }
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && typeof data === 'object') {
+            boardState = { cols: Array.isArray(data.cols) ? data.cols : boardState.cols, rows: Array.isArray(data.rows) ? data.rows : boardState.rows, squares: data.squares || {} };
+            saveLocalBoard(); reconcileSelection(); renderAll();
+          }
+          updateSyncBadge(true); if (!silent) showToast('Board synced with live database.', 'success'); return true;
+        } catch (err) { updateSyncBadge(false, true); if (!silent) showToast('Could not reach live sync server. Using local state.', 'error'); return false; }
+      }
+      async function pushRemoteSquares(newEntries) {
+        const url = getFirebaseEndpoint('/squares');
+        if (!url) return true;
+        const latestRes = await fetch(url, { cache: 'no-store' });
+        const latestSquares = (await latestRes.json()) || {};
+        for (const sqNum of Object.keys(newEntries)) {
+          if (latestSquares[sqNum]) {
+            boardState.squares = latestSquares; saveLocalBoard(); reconcileSelection(); renderAll();
+            showToast(`Guardrail: Square #${sqNum} was just locked by ${latestSquares[sqNum].name}!`, 'error');
+            return false;
+          }
+        }
+        const patchRes = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newEntries) });
+        if (!patchRes.ok) throw new Error('Sync write failed');
+        return true;
+      }
+      async function pushFullRemoteState() { const url = getFirebaseEndpoint(''); if (!url) return; await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(boardState) }); }
+      function updateSyncBadge(isLive, isError = false) {
+        if (isLive) { syncDotEl.classList.add('live'); syncStatusTextEl.textContent = 'Live Sync Active'; }
+        else if (isError) { syncDotEl.classList.remove('live'); syncStatusTextEl.textContent = 'Sync Reconnecting...'; }
+        else { syncDotEl.classList.remove('live'); syncStatusTextEl.textContent = 'Local Mode (Device Sync)'; }
+      }
+      function reconcileSelection() { for (const num of Array.from(selectedSquares)) { if (boardState.squares[String(num)]) selectedSquares.delete(num); } }
+      function renderGrid() {
+        poolBoard.innerHTML = '';
+        const corner = document.createElement('div'); corner.className = 'axis-corner'; corner.innerHTML = '<span>NFC ↓</span><span>AFC →</span>'; poolBoard.appendChild(corner);
+        for (let c = 0; c < 10; c++) { const ch = document.createElement('div'); ch.className = 'axis-cell'; ch.textContent = boardState.cols[c]; poolBoard.appendChild(ch); }
+        for (let r = 0; r < 10; r++) {
+          const rh = document.createElement('div'); rh.className = 'axis-cell'; rh.textContent = boardState.rows[r]; poolBoard.appendChild(rh);
+          for (let c = 0; c < 10; c++) {
+            const num = r * 10 + c + 1; const key = String(num); const claimed = boardState.squares[key]; const isSelected = selectedSquares.has(num);
+            const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.square = key; btn.className = 'square-btn';
+            if (claimed) { btn.classList.add('taken', claimed.status === 'paid' ? 'status-paid' : 'status-pending'); btn.setAttribute('aria-label', `Square ${num}, taken by ${claimed.name}`); }
+            else if (isSelected) { btn.classList.add('selected'); btn.setAttribute('aria-label', `Square ${num}, selected`); }
+            else { btn.setAttribute('aria-label', `Square ${num}, available`); }
+            const numSpan = document.createElement('span'); numSpan.className = 'sq-num'; numSpan.textContent = '#' + num;
+            const nameSpan = document.createElement('span'); nameSpan.className = 'sq-name'; nameSpan.textContent = claimed ? claimed.name : (isSelected ? 'SELECTED' : 'OPEN');
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'sq-status ' + (claimed ? (claimed.status === 'paid' ? 'paid' : 'pending') : (isSelected ? 'pick' : 'open'));
+            statusSpan.textContent = claimed ? (claimed.status === 'paid' ? 'PAID' : 'LOCKED') : (isSelected ? '$50' : 'TAP');
+            btn.appendChild(numSpan); btn.appendChild(nameSpan); btn.appendChild(statusSpan);
+            btn.addEventListener('click', () => handleSquareTap(num, btn));
+            poolBoard.appendChild(btn);
+          }
+        }
+      }
+      function handleSquareTap(num, btnEl) {
+        const existing = boardState.squares[String(num)];
+        if (existing) { btnEl.classList.remove('shake'); void btnEl.offsetWidth; btnEl.classList.add('shake'); showToast(`Guardrail: Square #${num} is already locked by ${existing.name}.`, 'error'); return; }
+        if (selectedSquares.has(num)) selectedSquares.delete(num); else selectedSquares.add(num);
+        renderGrid(); renderSelectionUI();
+      }
+      function renderSelectionUI() {
+        const sorted = Array.from(selectedSquares).sort((a, b) => a - b);
+        selectedBadgeEl.textContent = String(sorted.length);
+        totalDueTextEl.textContent = '$' + (sorted.length * SQUARE_PRICE).toLocaleString();
+        selectedChipsEl.innerHTML = '';
+        if (sorted.length === 0) { selectedChipsEl.innerHTML = '<span style="font-size:12px; color:#64748b;">Tap open squares on the grid or enter numbers above.</span>'; return; }
+        sorted.forEach((num) => {
+          const chip = document.createElement('span'); chip.className = 'chip';
+          chip.innerHTML = `#${num} <button type="button" aria-label="Remove square ${num}">×</button>`;
+          chip.querySelector('button').addEventListener('click', () => { selectedSquares.delete(num); renderGrid(); renderSelectionUI(); });
+          selectedChipsEl.appendChild(chip);
+        });
+      }
+      function renderKPIs() { const cnt = Object.keys(boardState.squares).length; claimedCountEl.textContent = `${cnt} / 100`; openCountSubEl.textContent = `${100 - cnt} squares open`; }
+      function renderAll() { renderKPIs(); renderGrid(); renderSelectionUI(); if (document.getElementById('adminPanelView').style.display !== 'none') renderAdminRoster(); }
+      document.getElementById('applyNumbersBtn').addEventListener('click', () => {
+        const raw = squareInputEl.value.trim(); if (!raw) return;
+        const tokens = raw.split(/[\s,;]+/).filter(Boolean); const blocked = []; const invalid = []; let added = 0;
+        tokens.forEach((tok) => {
+          const n = parseInt(tok.replace('#', ''), 10);
+          if (isNaN(n) || n < 1 || n > 100) invalid.push(tok);
+          else if (boardState.squares[String(n)]) blocked.push(`#${n} (${boardState.squares[String(n)].name})`);
+          else { selectedSquares.add(n); added++; }
+        });
+        squareInputEl.value = ''; renderGrid(); renderSelectionUI();
+        if (blocked.length > 0) showToast(`Guardrail blocked taken squares: ${blocked.join(', ')}`, 'error');
+        else if (invalid.length > 0) showToast(`Invalid square number(s): ${invalid.join(', ')}. Use 1–100.`, 'error');
+        else if (added > 0) showToast(`Added ${added} square(s) to your selection.`, 'success');
+      });
+      document.getElementById('clearPickBtn').addEventListener('click', () => { selectedSquares.clear(); renderGrid(); renderSelectionUI(); });
+      document.getElementById('signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = playerNameEl.value.trim(); const phone = playerPhoneEl.value.trim(); const email = playerEmailEl.value.trim(); const method = paymentMethodEl.value;
+        const picks = Array.from(selectedSquares).sort((a, b) => a - b);
+        if (!name) { showToast('Please enter your name or nickname.', 'error'); playerNameEl.focus(); return; }
+        if (!phone) { showToast('Please enter your mobile number.', 'error'); playerPhoneEl.focus(); return; }
+        if (!email || !email.includes('@')) { showToast('Please enter a valid email address.', 'error'); playerEmailEl.focus(); return; }
+        if (picks.length === 0) { showToast('Select at least one open square (1–100) first.', 'error'); return; }
+        const newEntries = {}; const now = new Date().toISOString();
+        for (const n of picks) {
+          const k = String(n);
+          if (boardState.squares[k]) { showToast(`Guardrail: Square #${n} is already taken by ${boardState.squares[k].name}.`, 'error'); reconcileSelection(); renderAll(); return; }
+          newEntries[k] = { name, phone, email, method, status: 'pending', ts: now };
+        }
+        try { const ok = await pushRemoteSquares(newEntries); if (!ok) return; } catch (err) { showToast('Live sync write failed. Please try again.', 'error'); return; }
+        Object.assign(boardState.squares, newEntries); saveLocalBoard(); selectedSquares.clear(); renderAll();
+        const total = picks.length * SQUARE_PRICE; const sqList = picks.map((n) => `#${n}`).join(', ');
+        const receipt = `LET'S GET THIS MONEY — SUPER BOWL LXI ($1,000/QTR)\nPlayer: ${name} (${phone} | ${email})\nSquares: ${sqList}\nTotal Due: $${total} via ${method}\nPayment Due: Feb 7, 2027 (No Overtime)`;
+        document.getElementById('receiptText').textContent = receipt;
+        const smsTarget = syncConfig.commissionerPhone ? syncConfig.commissionerPhone.replace(/\D/g, '') : '';
+        document.getElementById('smsCommissionerLink').href = `sms:${smsTarget}?&body=${encodeURIComponent(receipt)}`;
+        document.getElementById('receiptModal').classList.add('open');
+        showToast(`Locked ${picks.length} square(s) for ${name}!`, 'success');
+        playerNameEl.value = ''; playerPhoneEl.value = ''; playerEmailEl.value = '';
+      });
+      document.getElementById('closeReceiptBtn').addEventListener('click', () => document.getElementById('receiptModal').classList.remove('open'));
+      document.getElementById('copyReceiptBtn').addEventListener('click', () => copyText(document.getElementById('receiptText').textContent, 'Receipt copied!'));
+      document.getElementById('shareLinkBtn').addEventListener('click', () => copyText(`Join Let's Get This Money — Super Bowl LXI ($1,000/Qtr Pool, $50/square)! Pick & lock your squares here: ${window.location.href}`, 'Text invite link copied! Ready to paste into SMS.'));
+      document.getElementById('refreshBtn').addEventListener('click', () => { if (syncConfig.firebaseUrl) fetchRemoteState(false); else { boardState = loadLocalBoard(); renderAll(); showToast('Refreshed local board.', 'info'); } });
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+        else fallbackCopy(text, successMsg);
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(successMsg, 'success'); } catch (e) { showToast('Copy failed — please copy manually.', 'error'); }
+        document.body.removeChild(ta);
+      }
+      const adminModal = document.getElementById('adminModal');
+      document.getElementById('adminBtn').addEventListener('click', () => adminModal.classList.add('open'));
+      document.getElementById('closeAdminBtn').addEventListener('click', () => adminModal.classList.remove('open'));
+      document.getElementById('unlockAdminBtn').addEventListener('click', () => {
+        if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
+          document.getElementById('adminLockView').style.display = 'none'; document.getElementById('adminPanelView').style.display = 'block';
+          document.getElementById('firebaseUrlInput').value = syncConfig.firebaseUrl || '';
+          document.getElementById('commPhoneInput').value = syncConfig.commissionerPhone || '';
+          renderAdminRoster();
+        } else showToast('Incorrect Commissioner PIN.', 'error');
+      });
+      document.getElementById('saveSyncBtn').addEventListener('click', async () => {
+        syncConfig.firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
+        syncConfig.commissionerPhone = document.getElementById('commPhoneInput').value.trim();
+        saveSyncConfig();
+        if (syncConfig.firebaseUrl) await fetchRemoteState(false);
+        else { updateSyncBadge(false); showToast('Saved settings (Local Mode).', 'info'); }
+      });
+      document.getElementById('commPhoneInput').addEventListener('change', (e) => { syncConfig.commissionerPhone = e.target.value.trim(); saveSyncConfig(); });
+      function shuffleDigits() { const a = ['0','1','2','3','4','5','6','7','8','9']; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+      document.getElementById('drawNumbersBtn').addEventListener('click', async () => { boardState.cols = shuffleDigits(); boardState.rows = shuffleDigits(); saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast('0–9 AFC/NFC axis numbers drawn!', 'success'); });
+      document.getElementById('resetBoardBtn').addEventListener('click', async () => { boardState = defaultBoardState(); selectedSquares.clear(); saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast('Board has been reset.', 'info'); });
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const lines = ['Square,Name,Phone,Email,PaymentMethod,Status,Timestamp'];
+        Object.keys(boardState.squares).sort((a, b) => Number(a) - Number(b)).forEach((k) => { const s = boardState.squares[k]; lines.push(`${k},"${s.name}","${s.phone}","${s.email || ''}","${s.method}","${s.status}","${s.ts}"`); });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = 'superbowl-lxi-standard-1000-pool.csv'; a.click();
+      });
+      function renderAdminRoster() {
+        const list = document.getElementById('adminRosterList'); const keys = Object.keys(boardState.squares).sort((a, b) => Number(a) - Number(b));
+        list.innerHTML = '';
+        if (keys.length === 0) { list.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b;">No squares claimed yet.</div>'; return; }
+        keys.forEach((k) => {
+          const s = boardState.squares[k]; const row = document.createElement('div'); row.className = 'roster-row';
+          row.innerHTML = `<div><strong>#${k} — ${s.name}</strong><div style="color:#94a3b8;">${s.phone} • ${s.email || 'No email'} • ${s.method}</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-ghost" data-act="toggle" style="padding:4px 8px; font-size:11px;">${s.status === 'paid' ? '✅ Paid' : '⏳ Mark Paid'}</button><button type="button" class="btn btn-danger" data-act="release" style="padding:4px 8px; font-size:11px;">Unlock</button></div>`;
+          row.querySelector('[data-act="toggle"]').addEventListener('click', async () => { boardState.squares[k].status = s.status === 'paid' ? 'pending' : 'paid'; saveLocalBoard(); await pushFullRemoteState(); renderAll(); });
+          row.querySelector('[data-act="release"]').addEventListener('click', async () => { delete boardState.squares[k]; saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast(`Square #${k} unlocked and reopened.`, 'info'); });
+          list.appendChild(row);
+        });
+      }
+      renderAll();
+      if (syncConfig.firebaseUrl) { fetchRemoteState(true); setInterval(() => fetchRemoteState(true), 3000); }
+    })();
+  </script>
+</body>
+</html>
