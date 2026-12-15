@@ -1,0 +1,23 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'",
+    ".write": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'",
+    "$pool": {
+      "board": {
+        ".read": true,
+        "squares": {
+          "$sq": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "(auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE') || ($sq.matches(/^([1-9]|[1-9][0-9]|100)$/) && newData.hasChildren(['name', 'status', 'ts']) && newData.child('status').val() === 'pending' && newData.child('name').isString() && newData.child('name').val().length <= 40)"
+          }
+        }
+      },
+      "contacts": {
+        "$sq": {
+          ".write": "!data.exists() && newData.exists() && root.child($pool).child('board').child('squares').child($sq).exists()",
+          ".validate": "(auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE') || (newData.hasChildren(['name', 'phone', 'email']) && newData.child('phone').isString() && newData.child('phone').val().length <= 20 && newData.child('email').isString() && newData.child('email').val().length <= 60)"
+        }
+      }
+    }
+  }
+}

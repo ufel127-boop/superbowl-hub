@@ -256,8 +256,8 @@
         <div class="panel-header"><div class="panel-title">Player Sign-Up Sheet</div></div>
         <form id="signupForm" novalidate>
           <div class="form-group">
-            <label class="form-label" for="playerName">Full Name or Nickname *</label>
-            <input class="form-input" id="playerName" type="text" maxlength="24" placeholder="e.g. Marcus T." required />
+            <label class="form-label" for="playerName">Full Name (Nickname) *</label>
+            <input class="form-input" id="playerName" type="text" maxlength="40" placeholder="e.g. Marcus Taylor (MT)" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="playerPhone">Mobile Number (for winner & receipt alerts) *</label>
@@ -327,9 +327,10 @@
         <button type="button" class="close-btn" id="closeAdminBtn" aria-label="Close">×</button>
       </div>
       <div id="adminLockView">
-        <p style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">Enter Commissioner PIN (default: <code>2027</code>) to manage payments, draw numbers, or connect live sync.</p>
-        <div style="display:flex; gap:8px;">
-          <input class="form-input" id="adminPinInput" type="password" placeholder="Enter PIN" />
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">Commissioner sign-in. Use the email and password set up in Firebase. Nothing is saved on this device.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input class="form-input" id="adminEmailInput" type="email" autocomplete="username" placeholder="Commissioner email" style="flex:1 1 100%;" />
+          <input class="form-input" id="adminPinInput" type="password" autocomplete="current-password" placeholder="Password" />
           <button type="button" class="btn btn-gold" id="unlockAdminBtn">Unlock</button>
         </div>
       </div>
@@ -356,14 +357,17 @@
       </div>
     </div>
   </div>
+  <script src="./firebase-config.js"></script>
   <script>
     (function () {
       const POOL_ID = 'sb_lxi_winner_take_all_4000';
       const SQUARE_PRICE = 50;
       const STORAGE_KEY = 'lgtm_pool_' + POOL_ID;
       const SYNC_KEY = 'lgtm_sync_cfg_' + POOL_ID;
-      const ADMIN_PIN = '2027';
-      const DEFAULT_SYNC_CONFIG = { firebaseUrl: 'https://super-bowl-xli-default-rtdb.firebaseio.com', commissionerPhone: '' };
+      const FB = window.LGTM_FIREBASE || {};
+      const BOARD_LABEL = 'SB LXI Winner Take All';
+      let adminToken = null; let adminTokenExp = 0; let adminContacts = {};
+      const DEFAULT_SYNC_CONFIG = { firebaseUrl: FB.databaseURL || 'https://super-bowl-xli-default-rtdb.firebaseio.com', commissionerPhone: '' };
       let syncConfig = loadSyncConfig();
       let boardState = loadLocalBoard();
       let selectedSquares = new Set();
@@ -400,9 +404,11 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 3600);
       }
-      function getFirebaseEndpoint(path = '') { if (!syncConfig.firebaseUrl) return null; return `${syncConfig.firebaseUrl.replace(/\/+$/, '')}/${POOL_ID}${path}.json`; }
+      function getFirebaseEndpoint(path = '', withAuth = false) { if (!syncConfig.firebaseUrl) return null; const base = `${syncConfig.firebaseUrl.replace(/\/+$/, '')}/${POOL_ID}${path}.json`; return (withAuth && adminToken) ? `${base}?auth=${encodeURIComponent(adminToken)}` : base; }
+      async function adminFetch(path, method = 'GET', body) { await ensureAdminToken(); const opts = { method, headers: { 'Content-Type': 'application/json' } }; if (body !== undefined) opts.body = JSON.stringify(body); const res = await fetch(getFirebaseEndpoint(path, true), opts); if (!res.ok) throw new Error('HTTP ' + res.status); return method === 'GET' ? res.json() : true; }
+      async function ensureAdminToken() { if (!adminToken) throw new Error('Not signed in'); if (Date.now() > adminTokenExp) { adminToken = null; throw new Error('Session expired. Sign in again.'); } }
       async function fetchRemoteState(silent = true) {
-        const url = getFirebaseEndpoint('');
+        const url = getFirebaseEndpoint('/board');
         if (!url) { updateSyncBadge(false); return false; }
         try {
           const res = await fetch(url, { cache: 'no-store' });
@@ -415,8 +421,8 @@
           updateSyncBadge(true); if (!silent) showToast('Board synced with live database.', 'success'); return true;
         } catch (err) { updateSyncBadge(false, true); if (!silent) showToast('Could not reach live sync server. Using local state.', 'error'); return false; }
       }
-      async function pushRemoteSquares(newEntries) {
-        const url = getFirebaseEndpoint('/squares');
+      async function pushRemoteSquares(newEntries, contactEntries) {
+        const url = getFirebaseEndpoint('/board/squares');
         if (!url) return true;
         const latestRes = await fetch(url, { cache: 'no-store' });
         const latestSquares = (await latestRes.json()) || {};
@@ -427,11 +433,15 @@
             return false;
           }
         }
-        const patchRes = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newEntries) });
-        if (!patchRes.ok) throw new Error('Sync write failed');
+        for (const sqNum of Object.keys(newEntries)) {
+          const sqRes = await fetch(getFirebaseEndpoint(`/board/squares/${sqNum}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newEntries[sqNum]) });
+          if (!sqRes.ok) { await fetchRemoteState(true); showToast(`Square #${sqNum} was just taken. Pick another.`, 'error'); return false; }
+          const cRes = await fetch(getFirebaseEndpoint(`/contacts/${sqNum}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(contactEntries[sqNum]) });
+          if (!cRes.ok) throw new Error('Contact save failed');
+        }
         return true;
       }
-      async function pushFullRemoteState() { const url = getFirebaseEndpoint(''); if (!url) return; await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(boardState) }); }
+      async function pushFullRemoteState() { await adminFetch('/board', 'PUT', boardState); }
       function updateSyncBadge(isLive, isError = false) {
         if (isLive) { syncDotEl.classList.add('live'); syncStatusTextEl.textContent = 'Live Sync Active'; }
         else if (isError) { syncDotEl.classList.remove('live'); syncStatusTextEl.textContent = 'Sync Reconnecting...'; }
@@ -505,13 +515,14 @@
         if (!phone) { showToast('Please enter your mobile number.', 'error'); playerPhoneEl.focus(); return; }
         if (!email || !email.includes('@')) { showToast('Please enter a valid email address.', 'error'); playerEmailEl.focus(); return; }
         if (picks.length === 0) { showToast('Select at least one open square (1–100) first.', 'error'); return; }
-        const newEntries = {}; const now = new Date().toISOString();
+        const newEntries = {}; const contactEntries = {}; const now = new Date().toISOString();
         for (const n of picks) {
           const k = String(n);
           if (boardState.squares[k]) { showToast(`Guardrail: Square #${n} is already taken by ${boardState.squares[k].name}.`, 'error'); reconcileSelection(); renderAll(); return; }
-          newEntries[k] = { name, phone, email, method, status: 'pending', ts: now };
+          newEntries[k] = { name, status: 'pending', ts: now };
+          contactEntries[k] = { name, phone, email, method, square: n, board: BOARD_LABEL, price: SQUARE_PRICE, ts: now };
         }
-        try { const ok = await pushRemoteSquares(newEntries); if (!ok) return; } catch (err) { showToast('Live sync write failed. Please try again.', 'error'); return; }
+        try { const ok = await pushRemoteSquares(newEntries, contactEntries); if (!ok) return; } catch (err) { showToast('Live sync write failed. Please try again.', 'error'); return; }
         Object.assign(boardState.squares, newEntries); saveLocalBoard(); selectedSquares.clear(); renderAll();
         const total = picks.length * SQUARE_PRICE; const sqList = picks.map((n) => `#${n}`).join(', ');
         const receipt = `LET'S GET THIS MONEY — SUPER BOWL LXI (WINNER TAKES IT ALL — $4,000)\nPlayer: ${name} (${phone} | ${email})\nSquares: ${sqList}\nTotal Due: $${total} via ${method}\nPayment Due: Feb 7, 2027 (No Overtime)`;
@@ -538,14 +549,35 @@
       const adminModal = document.getElementById('adminModal');
       document.getElementById('adminBtn').addEventListener('click', () => adminModal.classList.add('open'));
       document.getElementById('closeAdminBtn').addEventListener('click', () => adminModal.classList.remove('open'));
-      document.getElementById('unlockAdminBtn').addEventListener('click', () => {
-        if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
+      document.getElementById('unlockAdminBtn').addEventListener('click', async () => {
+        const email = document.getElementById('adminEmailInput').value.trim(); const password = document.getElementById('adminPinInput').value;
+        if (!FB.apiKey || FB.apiKey.indexOf('PASTE') === 0) { showToast('Firebase API key not set in firebase-config.js.', 'error'); return; }
+        try {
+          const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FB.apiKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password, returnSecureToken: true }) });
+          const data = await res.json();
+          if (!res.ok || !data.idToken) { showToast('Sign-in failed. Check email and password.', 'error'); return; }
+          adminToken = data.idToken; adminTokenExp = Date.now() + (Number(data.expiresIn || 3600) - 60) * 1000;
+          document.getElementById('adminPinInput').value = '';
           document.getElementById('adminLockView').style.display = 'none'; document.getElementById('adminPanelView').style.display = 'block';
           document.getElementById('firebaseUrlInput').value = syncConfig.firebaseUrl || '';
           document.getElementById('commPhoneInput').value = syncConfig.commissionerPhone || '';
+          await migrateOldLayout();
+          await loadAdminContacts();
           renderAdminRoster();
-        } else showToast('Incorrect Commissioner PIN.', 'error');
+        } catch (err) { showToast('Sign-in error: ' + err.message, 'error'); }
       });
+      async function loadAdminContacts() { try { adminContacts = (await adminFetch('/contacts')) || {}; } catch (err) { adminContacts = {}; showToast('Could not load contacts: ' + err.message, 'error'); } }
+      async function migrateOldLayout() {
+        try {
+          const all = (await adminFetch('')) || {};
+          if (!all.squares && !all.cols && !all.rows) return;
+          const board = all.board || {}; const bSquares = Object.assign({}, board.squares || {}); const contacts = Object.assign({}, all.contacts || {});
+          Object.keys(all.squares || {}).forEach((k) => { const o = all.squares[k] || {}; if (!bSquares[k]) bSquares[k] = { name: o.name || '', status: o.status || 'pending', ts: o.ts || '' }; if (!contacts[k]) contacts[k] = { name: o.name || '', phone: o.phone || '', email: o.email || '', method: o.method || '', square: Number(k), board: BOARD_LABEL, price: SQUARE_PRICE, ts: o.ts || '' }; });
+          await adminFetch('', 'PATCH', { board: { cols: board.cols || all.cols || boardState.cols, rows: board.rows || all.rows || boardState.rows, squares: bSquares }, contacts, squares: null, cols: null, rows: null });
+          await fetchRemoteState(true);
+          showToast('Moved earlier sign-ups to the private list.', 'success');
+        } catch (err) { showToast('Could not move earlier sign-ups: ' + err.message, 'error'); }
+      }
       document.getElementById('saveSyncBtn').addEventListener('click', async () => {
         syncConfig.firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
         syncConfig.commissionerPhone = document.getElementById('commPhoneInput').value.trim();
@@ -555,11 +587,11 @@
       });
       document.getElementById('commPhoneInput').addEventListener('change', (e) => { syncConfig.commissionerPhone = e.target.value.trim(); saveSyncConfig(); });
       function shuffleDigits() { const a = ['0','1','2','3','4','5','6','7','8','9']; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-      document.getElementById('drawNumbersBtn').addEventListener('click', async () => { boardState.cols = shuffleDigits(); boardState.rows = shuffleDigits(); saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast('0–9 AFC/NFC axis numbers drawn!', 'success'); });
-      document.getElementById('resetBoardBtn').addEventListener('click', async () => { boardState = defaultBoardState(); selectedSquares.clear(); saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast('Board has been reset.', 'info'); });
+      document.getElementById('drawNumbersBtn').addEventListener('click', async () => { try { const cols = shuffleDigits(); const rows = shuffleDigits(); await adminFetch('/board', 'PATCH', { cols, rows }); boardState.cols = cols; boardState.rows = rows; saveLocalBoard(); renderAll(); showToast('0–9 AFC/NFC axis numbers drawn!', 'success'); } catch (err) { showToast('Draw failed: ' + err.message, 'error'); } });
+      document.getElementById('resetBoardBtn').addEventListener('click', async () => { if (!confirm('Erase every square and contact on this board? This cannot be undone.')) return; try { await adminFetch('/contacts', 'DELETE'); boardState = defaultBoardState(); await pushFullRemoteState(); adminContacts = {}; selectedSquares.clear(); saveLocalBoard(); renderAll(); renderAdminRoster(); showToast('Board has been reset.', 'info'); } catch (err) { showToast('Reset failed: ' + err.message, 'error'); } });
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
         const lines = ['Square,Name,Phone,Email,PaymentMethod,Status,Timestamp'];
-        Object.keys(boardState.squares).sort((a, b) => Number(a) - Number(b)).forEach((k) => { const s = boardState.squares[k]; lines.push(`${k},"${s.name}","${s.phone}","${s.email || ''}","${s.method}","${s.status}","${s.ts}"`); });
+        Object.keys(boardState.squares).sort((a, b) => Number(a) - Number(b)).forEach((k) => { const s = boardState.squares[k]; const c = adminContacts[k] || {}; lines.push(`${k},"${s.name}","${c.phone || ''}","${c.email || ''}","${c.method || ''}","${s.status}","${s.ts}"`); });
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = 'superbowl-lxi-winner-takes-all-pool.csv'; a.click();
       });
       function renderAdminRoster() {
@@ -568,9 +600,9 @@
         if (keys.length === 0) { list.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b;">No squares claimed yet.</div>'; return; }
         keys.forEach((k) => {
           const s = boardState.squares[k]; const row = document.createElement('div'); row.className = 'roster-row';
-          row.innerHTML = `<div><strong>#${k} — ${s.name}</strong><div style="color:#94a3b8;">${s.phone} • ${s.email || 'No email'} • ${s.method}</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-ghost" data-act="toggle" style="padding:4px 8px; font-size:11px;">${s.status === 'paid' ? '✅ Paid' : '⏳ Mark Paid'}</button><button type="button" class="btn btn-danger" data-act="release" style="padding:4px 8px; font-size:11px;">Unlock</button></div>`;
-          row.querySelector('[data-act="toggle"]').addEventListener('click', async () => { boardState.squares[k].status = s.status === 'paid' ? 'pending' : 'paid'; saveLocalBoard(); await pushFullRemoteState(); renderAll(); });
-          row.querySelector('[data-act="release"]').addEventListener('click', async () => { delete boardState.squares[k]; saveLocalBoard(); await pushFullRemoteState(); renderAll(); showToast(`Square #${k} unlocked and reopened.`, 'info'); });
+          row.innerHTML = `<div><strong>#${k} — ${s.name}</strong><div style="color:#94a3b8;">${(adminContacts[k] || {}).phone || 'No phone'} • ${(adminContacts[k] || {}).email || 'No email'} • ${(adminContacts[k] || {}).method || ''}</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-ghost" data-act="toggle" style="padding:4px 8px; font-size:11px;">${s.status === 'paid' ? '✅ Paid' : '⏳ Mark Paid'}</button><button type="button" class="btn btn-danger" data-act="release" style="padding:4px 8px; font-size:11px;">Unlock</button></div>`;
+          row.querySelector('[data-act="toggle"]').addEventListener('click', async () => { const next = s.status === 'paid' ? 'pending' : 'paid'; try { await adminFetch(`/board/squares/${k}`, 'PATCH', { status: next }); boardState.squares[k].status = next; saveLocalBoard(); renderAll(); renderAdminRoster(); } catch (err) { showToast('Update failed: ' + err.message, 'error'); } });
+          row.querySelector('[data-act="release"]').addEventListener('click', async () => { if (!confirm(`Unlock square #${k}?`)) return; try { await adminFetch(`/board/squares/${k}`, 'DELETE'); await adminFetch(`/contacts/${k}`, 'DELETE'); delete boardState.squares[k]; delete adminContacts[k]; saveLocalBoard(); renderAll(); renderAdminRoster(); showToast(`Square #${k} unlocked and reopened.`, 'info'); } catch (err) { showToast('Unlock failed: ' + err.message, 'error'); } });
           list.appendChild(row);
         });
       }
