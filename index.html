@@ -212,8 +212,10 @@
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      cursor: not-allowed;
+      text-decoration: none;
     }
+
+    .card-weekly.is-live { filter: none; opacity: 1; border-style: solid; }
 
     .card-top {
       display: flex;
@@ -426,7 +428,7 @@
             This is the board our weekly pool players play. It is reserved for the weekly sheet and is not open for new sign-ups.
           </p>
         </div>
-        <span class="btn-locked">Weekly Players Only</span>
+        <a class="btn-locked" id="weeklyBoardBtn" href="./weekly-main-board.html">Weekly Players Only • View Board</a>
       </article>
     </section>
 
@@ -461,6 +463,13 @@
         }
       });
     })();
+  </script>
+  <script>
+    // The weekly players' card stays grayed until the commissioner taps Go Live on that board.
+    fetch('https://super-bowl-xli-default-rtdb.firebaseio.com/superbowl/sheet1_regulars/meta/live.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : false)
+      .then(live => { if (live === true) document.querySelector('.card-weekly').classList.add('is-live'); })
+      .catch(() => {});
   </script>
 </body>
 </html>
