@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Get This Money | Super Bowl LXI Pools</title>
+  <title>2027 Super Bowl Hub | Let’s Get This Money</title>
+  <meta property="og:title" content="2027 Super Bowl Hub">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Super Bowl Squares • $50 per square. Choose $1,000 per quarter or $4,000 winner take all.">
+  <meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-2027.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="631">
+  <meta property="og:image:alt" content="2027 Super Bowl Hub • Super Bowl Squares in a floodlit stadium">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-2027.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
@@ -396,14 +405,14 @@
         timer = setTimeout(() => toastEl.classList.remove('show'), 3200);
       }
       document.getElementById('copyHubLinkBtn').addEventListener('click', () => {
-        const msg = `Join Let's Get This Money — Super Bowl LXI Pools ($50/square)! Pick your board & lock your squares here: ${window.location.href}`;
+        const msg = new URL('./?superbowl=2027', window.location.href).href;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(() => showToast('Invite text & link copied!')).catch(() => showToast('Copy ready: ' + window.location.href));
+          navigator.clipboard.writeText(msg).then(() => showToast('Invite link copied!')).catch(() => showToast('Copy ready: ' + msg));
         } else {
           const ta = document.createElement('textarea');
           ta.value = msg; ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); showToast('Invite text & link copied!'); } catch (e) { showToast('Copy failed.'); }
+          try { document.execCommand('copy'); showToast('Invite link copied!'); } catch (e) { showToast('Copy failed.'); }
           document.body.removeChild(ta);
         }
       });
