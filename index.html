@@ -11,12 +11,12 @@
   <meta property="og:title" content="2027 Super Bowl Hub">
   <meta property="og:type" content="website">
   <meta property="og:description" content="Super Bowl Squares • $50 per square. Choose $1,000 per quarter or $4,000 winner take all.">
-  <meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-2027.jpg">
+  <meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-video-2027.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="631">
-  <meta property="og:image:alt" content="2027 Super Bowl Hub • Super Bowl Squares in a floodlit stadium">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Let's Get This Money: Super Bowl LXI squares, win $4,000, $50 a square">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-2027.jpg">
+  <meta name="twitter:image" content="https://ufel127-boop.github.io/superbowl-hub/superbowl-video-2027.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
@@ -361,10 +361,28 @@
       z-index: 50;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .claim{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:14px;border:2px solid #fff1bd;background:linear-gradient(180deg,#ffe08a 0%,#f2b632 52%,#d18f12 100%);color:#17110a;font:700 clamp(16px,5vw,23px)/1.15 Oswald,"Arial Narrow",Arial,sans-serif;text-align:center;text-decoration:none;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:0 6px 0 #8a5a06,0 14px 28px rgba(0,0,0,.6),0 0 26px rgba(242,182,50,.28);transition:transform .12s,box-shadow .12s}
+.claim svg{flex:none;width:24px;height:24px}
+.claim:hover{filter:brightness(1.06)}
+.claim:active{transform:translateY(5px);box-shadow:0 1px 0 #8a5a06,0 5px 12px rgba(0,0,0,.6)}
+.claim:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.spot{display:grid;gap:16px;justify-items:center}
+.spot video{display:block;width:min(100%,calc((100svh - 150px)*.5625),400px);aspect-ratio:9/16;background:#000;border-radius:20px;border:1.5px solid rgba(203,213,225,.45);box-shadow:0 24px 60px rgba(0,0,0,.8)}
+.spot .claim{width:min(100%,400px);margin-bottom:6px}
+#pick{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:900px){.top-pair{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:stretch}.top-pair .cover-hero{display:grid;align-content:center}}
+@media(max-width:899px){.top-pair{display:grid;gap:24px}}
   </style>
 </head>
 <body>
   <main class="hub-wrap">
+    <div class="top-pair">
+    <section class="spot" aria-label="Super Bowl squares video">
+      <video src="commercial.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+      <a class="claim" href="#pick">Click to Claim Your Squares<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </section>
     <header class="cover-hero">
       <div class="hero-inner">
         <span class="top-ribbon">Super Bowl LXI • Football Squares</span>
@@ -379,8 +397,9 @@
         </div>
       </div>
     </header>
+    </div>
 
-    <section class="pool-cards" aria-label="Choose Your Super Bowl Pool">
+    <section id="pick" class="pool-cards" aria-label="Choose Your Super Bowl Pool">
       <article class="pool-card card-standard">
         <div>
           <div class="card-top">
@@ -407,7 +426,7 @@
           </div>
           <h2 class="card-title">Winner Takes It All</h2>
           <p class="card-desc">
-            One final regulation score takes the entire $4,000 pot on a single square.
+            One final regulation score wins the $4,000 prize on a single square.
           </p>
           <div class="prize-box">
             <span class="prize-label">Grand Prize</span>
