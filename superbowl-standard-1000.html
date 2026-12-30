@@ -402,7 +402,10 @@
       function defaultBoardState() { return { cols: ['?','?','?','?','?','?','?','?','?','?'], rows: ['?','?','?','?','?','?','?','?','?','?'], squares: {} }; }
       function loadSyncConfig() { try { const s = localStorage.getItem(SYNC_KEY); if (s) return Object.assign({}, DEFAULT_SYNC_CONFIG, JSON.parse(s)); } catch (e) {} return Object.assign({}, DEFAULT_SYNC_CONFIG); }
       function saveSyncConfig() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig)); } catch (e) {} }
-      function loadLocalBoard() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) { const p = JSON.parse(r); if (p && p.squares) return p; } } catch (e) {} return defaultBoardState(); }
+      // Firebase sends squares back as a list (with empty slots) once more than half of 1-100 are taken.
+      // Turn that list back into numbered squares and drop the empty slots.
+      function normSquares(sq) { const out = {}; if (!sq || typeof sq !== 'object') return out; Object.keys(sq).forEach((k) => { const v = sq[k]; if (v && typeof v === 'object' && /^([1-9]|[1-9][0-9]|100)$/.test(k)) out[k] = v; }); return out; }
+      function loadLocalBoard() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) { const p = JSON.parse(r); if (p && p.squares) { p.squares = normSquares(p.squares); return p; } } } catch (e) {} return defaultBoardState(); }
       function saveLocalBoard() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(boardState)); } catch (e) {} if (channel) { try { channel.postMessage({ type: 'STATE_UPDATE', state: boardState }); } catch (e) {} } }
       let toastTimer = null;
       function showToast(msg, type = 'info') {
@@ -422,7 +425,7 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (data && typeof data === 'object') {
-            boardState = { cols: Array.isArray(data.cols) ? data.cols : boardState.cols, rows: Array.isArray(data.rows) ? data.rows : boardState.rows, squares: data.squares || {} };
+            boardState = { cols: Array.isArray(data.cols) ? data.cols : boardState.cols, rows: Array.isArray(data.rows) ? data.rows : boardState.rows, squares: normSquares(data.squares) };
             saveLocalBoard(); reconcileSelection(); renderAll();
           }
           updateSyncBadge(true); if (!silent) showToast('Board synced with live database.', 'success'); return true;
