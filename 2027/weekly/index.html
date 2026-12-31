@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Let's Get This Money: 2027 weekly hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Let's Get This Money: 2027 weekly hub">
+<meta property="og:description" content="The $10 and $20 weekly sheets. A first look at next season. Sign-ups are not open yet.">
+<meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/2027/weekly/link-cover.jpg"><meta property="og:url" content="https://ufel127-boop.github.io/superbowl-hub/2027/weekly/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="preview">Preview. Live features are off. Anything you enter stays on this device.</div>
+<nav id="top" aria-label="Sections"><div class="wrap">
+<a href="#home">Home</a><a data-g="weekly" href="#weekly-10">$10 sheet</a><a data-g="weekly" href="#weekly-20">$20 sheet</a><a data-g="playoffs" href="#playoffs">Playoffs</a><a data-g="super-bowl" href="#super-bowl">Super Bowl</a><a data-g="special" href="#special">Special games</a>
+</div></nav>
+
+<main id="hub">
+<div class="screen" id="screen"><img class="banner" id="hubArt" alt="" width="1600" height="900" hidden>
+<video id="clip" muted playsinline preload="auto" hidden></video><img id="still" alt="" hidden>
+<div class="screenkeys" id="screenKeys" hidden><button type="button" id="clipPlay">Pause</button><button type="button" id="clipSound">Sound on</button></div></div>
+<div class="hero" id="hero"><div class="wrap"><h1 id="hubTitle"></h1><p id="hubLine"></p></div></div>
+<div class="wrap">
+<p class="note" id="lockedNote" role="status" hidden></p>
+<section class="panel" id="season" hidden aria-label="Season switch"><h2>Season switch</h2>
+<div id="stages"><p class="soft">One tap moves the whole season. Everything before it is finished and locked, and everything after it stays folded. Thanksgiving and Christmas stay locked until you set each one to Live below, and they lock for good when the playoffs start.</p>
+<div class="tools"><button type="button" data-stage="weekly">Regular season on</button><button type="button" data-stage="playoffs">Playoffs on</button><button type="button" data-stage="super-bowl">Super Bowl on</button></div>
+<p class="soft">Or set each one yourself, so the playoffs can fill up while the last weeks are still being played.</p></div>
+<div class="two" id="seasonPick"></div><p class="note" id="seasonNote" role="status"></p></section>
+<div id="groups"></div>
+<button type="button" id="hubBoss" style="margin-top:18px">Commissioner view</button></div>
+</main>
+
+<main id="board" hidden>
+<img class="banner" id="boardArt" alt="" width="1600" height="900" hidden>
+<div class="title"><div class="wrap"><div><h1 id="boardTitle"></h1><p class="match" id="match"></p><p class="terms" id="terms"></p></div>
+<div class="tools"><label id="weekBox">Week<select id="week"></select></label><button id="invite" type="button" hidden>Copy invite link</button><button id="bossBtn" type="button">Commissioner view</button></div></div></div>
+<div class="wrap">
+<div class="layout"><div>
+<div class="status"><span id="open"></span><span id="axisState"></span></div>
+<div class="scroll" id="gridScroll" tabindex="0" aria-label="Squares, scroll sideways to see all ten columns"><div class="team" id="topTeam"></div><div id="grid"></div></div>
+<div class="key"><span style="--c:#f8fafc">Open</span><span style="--c:var(--tone)">Your pick</span><span style="--c:#ffe9b8">Locked, payment due</span><span style="--c:#bdeed6">Paid</span></div>
+<div class="scores" id="scores"></div>
+</div>
+<form class="panel" id="signup">
+<h2>Pick your squares</h2>
+<label>Name or nickname<input id="name" maxlength="40" autocomplete="name" required></label>
+<label>Mobile number<input id="phone" type="tel" maxlength="20" autocomplete="tel" required></label>
+<label>Email<input id="email" type="email" maxlength="60" autocomplete="email" required></label>
+<label>Payment method<select id="method"></select></label>
+<div><label for="numbers">Type square numbers, or tap the grid</label><div style="display:flex;gap:8px;margin-top:4px"><input id="numbers" inputmode="text" placeholder="14, 27, 88" style="flex:1"><button type="button" id="add">Add</button></div></div>
+<div class="chips" id="chips"></div>
+<div class="total"><span>Total due</span><b id="total"></b></div>
+<p class="note" id="note" role="alert"></p>
+<button class="go">Lock in my squares</button>
+</form>
+<div class="panel" id="closed" hidden><h2 id="closedTitle"></h2><p class="soft" id="closedText"></p></div>
+</div>
+
+<section class="panel" id="boss" hidden aria-label="Commissioner view">
+<h2>Commissioner view</h2>
+<p class="soft" id="bossSoft">In the preview this opens without a password. The live version will need your sign-in.</p>
+<div class="money" id="money"></div>
+<div class="two" id="gameInfo">
+<label>Visiting team (left side)<input id="away" maxlength="30"></label><label>Home team (top)<input id="home" maxlength="30"></label>
+<label>Date and kickoff<input id="when" maxlength="50" placeholder="Sun, Sep 12, 1:00 PM"></label><label>Your number for receipts<input id="bossPhone" type="tel" maxlength="20"></label></div>
+<div class="tools"><button type="button" class="go" id="saveInfo">Save game details</button><button type="button" id="toggle"></button><button type="button" id="draw"></button></div>
+<p class="note" id="bossNote" role="status"></p>
+<h3>Scores, regulation only</h3>
+<div class="two" id="scoreInputs"></div>
+<div class="tools"><button type="button" class="go" id="saveScores">Save scores</button></div>
+<h3>Roster and payments</h3><div id="roster"></div>
+<h3>Live features</h3><div id="switches"></div>
+<div id="practice"><h3>Practice tools</h3><div class="tools" style="margin-top:10px"><button type="button" id="sample">Fill with sample names</button><button type="button" class="danger" id="blank">Make this sheet blank again</button></div></div>
+</section>
+</div></main>
+<footer><div class="wrap">Cash App, Zelle or cash. First come, first served. Overtime never counts.</div></footer>
+
+<dialog id="receipt" aria-labelledby="rTitle"><h2 id="rTitle">Squares locked in</h2><p id="receiptText"></p><p class="soft" id="textTo"></p><div class="tools"><a id="sms" class="go" style="border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none">Text the commissioner</a><button type="button" id="copy">Copy receipt</button><button type="button" id="closeReceipt">Done</button></div></dialog>
+<dialog id="square" aria-labelledby="sTitle"><h2 id="sTitle"></h2><form id="squareForm"><label>Name on this square<input id="sName" maxlength="40"></label><div class="tools" style="margin-top:12px"><button class="go">Save name</button><button type="button" id="sPaid"></button><button type="button" class="danger" id="sOpen">Open square</button><button type="button" id="sClose">Close</button></div></form></dialog>
+<dialog id="login" aria-labelledby="lTitle"><h2 id="lTitle">Commissioner sign-in</h2><form id="loginForm"><label>Email<input id="loginEmail" type="email" autocomplete="username" required></label><label style="margin-top:10px">Password<input id="loginPass" type="password" autocomplete="current-password" required></label><p class="note" id="loginNote" role="alert"></p><div class="tools" style="margin-top:12px"><button class="go">Sign in</button><button type="button" id="loginClose">Cancel</button></div></form></dialog>
+<script src="site.js"></script><script src="live.js"></script><script src="boards.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body></html>

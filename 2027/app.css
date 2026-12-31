@@ -24,7 +24,7 @@ button:disabled{opacity:.45;cursor:default}
 #top .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 #top a{flex:none;text-decoration:none;padding:13px 10px;font-weight:600;font-size:15px;color:var(--soft);border-bottom:3px solid transparent}
 #top a[aria-current]{color:#fff;border-color:#f4c752}
-.hero{background:linear-gradient(#070b1455,#070b14b0 60%,var(--bg)),url(stadium.jpg) center 45%/cover;padding:clamp(56px,11vw,130px) 0 clamp(34px,5vw,60px)}
+.hero{background:linear-gradient(#070b1455,#070b14b0 60%,var(--bg)),url(art/field.jpg) center 45%/cover;padding:clamp(56px,11vw,130px) 0 clamp(34px,5vw,60px)}
 .hero h1{font-size:clamp(38px,8vw,84px);text-shadow:0 3px 18px #000c}
 .hero p{font-size:clamp(17px,2.2vw,21px);max-width:36em;margin-top:12px;color:#e6edf6;text-shadow:0 1px 8px #000}
 section.group{padding:26px 0 10px}

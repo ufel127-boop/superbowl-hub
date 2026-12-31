@@ -22,9 +22,9 @@
 <div class="wrap">
 <p class="note" id="lockedNote" role="status" hidden></p>
 <section class="panel" id="season" hidden aria-label="Season switch"><h2>Season switch</h2>
-<p class="soft">One tap moves the whole season. Everything before it is finished and locked, and everything after it stays folded. Thanksgiving and Christmas stay locked until you set each one to Live below, and they lock for good when the playoffs start.</p>
+<div id="stages"><p class="soft">One tap moves the whole season. Everything before it is finished and locked, and everything after it stays folded. Thanksgiving and Christmas stay locked until you set each one to Live below, and they lock for good when the playoffs start.</p>
 <div class="tools"><button type="button" data-stage="weekly">Regular season on</button><button type="button" data-stage="playoffs">Playoffs on</button><button type="button" data-stage="super-bowl">Super Bowl on</button></div>
-<p class="soft">Or set each one yourself, so the playoffs can fill up while the last weeks are still being played.</p>
+<p class="soft">Or set each one yourself, so the playoffs can fill up while the last weeks are still being played.</p></div>
 <div class="two" id="seasonPick"></div><p class="note" id="seasonNote" role="status"></p></section>
 <div id="groups"></div>
 <button type="button" id="hubBoss" style="margin-top:18px">Commissioner view</button></div>
@@ -78,5 +78,5 @@
 <dialog id="receipt" aria-labelledby="rTitle"><h2 id="rTitle">Squares locked in</h2><p id="receiptText"></p><p class="soft" id="textTo"></p><div class="tools"><a id="sms" class="go" style="border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none">Text the commissioner</a><button type="button" id="copy">Copy receipt</button><button type="button" id="closeReceipt">Done</button></div></dialog>
 <dialog id="square" aria-labelledby="sTitle"><h2 id="sTitle"></h2><form id="squareForm"><label>Name on this square<input id="sName" maxlength="40"></label><div class="tools" style="margin-top:12px"><button class="go">Save name</button><button type="button" id="sPaid"></button><button type="button" class="danger" id="sOpen">Open square</button><button type="button" id="sClose">Close</button></div></form></dialog>
 <dialog id="login" aria-labelledby="lTitle"><h2 id="lTitle">Commissioner sign-in</h2><form id="loginForm"><label>Email<input id="loginEmail" type="email" autocomplete="username" required></label><label style="margin-top:10px">Password<input id="loginPass" type="password" autocomplete="current-password" required></label><p class="note" id="loginNote" role="alert"></p><div class="tools" style="margin-top:12px"><button class="go">Sign in</button><button type="button" id="loginClose">Cancel</button></div></form></dialog>
-<script src="live.js"></script><script src="boards.js"></script><script src="store.js"></script><script src="app.js"></script>
+<script src="site.js"></script><script src="live.js"></script><script src="boards.js"></script><script src="store.js"></script><script src="app.js"></script>
 </body></html>

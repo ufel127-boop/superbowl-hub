@@ -12,6 +12,13 @@ const POOL = {
       { title: '2027 season commercial', file: 'screen/commercial-1.mp4', phone: 'screen/commercial-1-phone.mp4' }
     ]
   },
+  // The two stand-alone hubs. Each one is its own page with its own link, banner and commercial. build-hubs.sh makes them.
+  hubs: {
+    weekly: { title: 'Weekly hub', line: 'The $10 and $20 sheets. A fresh 100 squares every week.', art: 'weekly-hub', groups: ['weekly'],
+      screen: { logoSeconds: 5, clips: [{ title: 'Weekly sheets commercial', file: 'screen/weekly-1.mp4', phone: 'screen/weekly-1-phone.mp4' }] } },
+    postseason: { title: 'Playoffs and Super Bowl', line: 'Three playoff rounds, then three boards for the big game.', art: 'postseason', groups: ['playoffs', 'super-bowl'],
+      screen: { logoSeconds: 5, clips: [{ title: 'Playoffs and Super Bowl commercial', file: 'screen/postseason-1.mp4', phone: 'screen/postseason-1-phone.mp4' }] } }
+  },
   methods: ['Cash App', 'Zelle', 'Cash'],
   weeks: 18,
   boards: [

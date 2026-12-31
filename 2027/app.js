@@ -6,6 +6,15 @@ const QUARTERS = ['1st quarter', 'Halftime', '3rd quarter', 'Final'];
 // All text typed by people goes in through textContent here, never as page code.
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
+// A stand-alone hub shows only its own sections. SITE is set in site.js; empty means the whole-season page.
+const HUB = POOL.hubs[SITE];
+if (HUB) {
+  POOL.homeArt = HUB.art; POOL.screen = HUB.screen; POOL.boards = POOL.boards.filter(b => HUB.groups.includes(b.group));
+  for (const g of Object.keys(POOL.groups)) if (!HUB.groups.includes(g)) delete POOL.groups[g];
+  for (const a of document.querySelectorAll('#top a[data-g]')) if (!HUB.groups.includes(a.dataset.g)) a.remove();
+  document.querySelector('#top a').textContent = HUB.title; $('stages').hidden = true; document.title = HUB.title + ": Let's Get This Money";
+}
+
 let cur = BLANK(), board = null, boss = false, week = 1, busy = false, turn = 0;
 const picks = new Set();
 let armed = '';
@@ -91,9 +100,9 @@ function cardsFor(g) {
 function hub(id) {
   const only = POOL.groups[id];
   const art = only ? only.art : POOL.homeArt;
-  banner('hubArt', art, only ? only.title : 'The 2027 season'); $('hero').classList.toggle('plain', !!art); $('hubTitle').classList.toggle('sr', !only && !!art);
-  $('hubTitle').textContent = only ? only.title : "Let's Get This Money";
-  $('hubLine').textContent = only ? only.line : 'The 2027 season: weekly sheets, the playoffs and the Super Bowl, all in one place.';
+  banner('hubArt', art, only ? only.title : HUB ? HUB.title : 'The 2027 season'); $('hero').classList.toggle('plain', !!art); $('hubTitle').classList.toggle('sr', !only && !!art);
+  $('hubTitle').textContent = only ? only.title : HUB ? HUB.title : "Let's Get This Money";
+  $('hubLine').textContent = only ? only.line : HUB ? HUB.line : 'The 2027 season: weekly sheets, the playoffs and the Super Bowl, all in one place.';
   const rank = { live: 0, soon: 1, done: 2 };
   const list = Object.keys(POOL.groups).filter(g => !only || g === id).sort((a, b) => rank[status(a)] - rank[status(b)]);
   $('groups').replaceChildren(...list.map(g => {
