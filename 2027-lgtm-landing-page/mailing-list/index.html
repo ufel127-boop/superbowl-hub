@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mailing list | Let's Get This Money</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030b15">
+<link rel="icon" href="../../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--night:#030b15;--chalk:#f2f8ff;--mute:#d3e0ea;--ice:#47e7ff;--ice2:#bdf4ff;--ok:#62e0c8;--warn:#ffb08f;--edge:#8fa3b666}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--night);color:var(--chalk);font:400 17px/1.55 Saira,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;background:linear-gradient(#030b1580,#030b158c 45%,#030b15b8),url(../media/stadium.webp) center 35%/cover}
+h1,h2{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;color:#eaf5ff;text-wrap:balance}
+h1{font-size:clamp(52px,7vw,96px)}h2{font-size:clamp(34px,4vw,46px)}p{margin:0}h1,h2,p,label{text-shadow:0 1px 3px #000d}
+a{color:inherit}:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+nav{display:flex;align-items:center;gap:26px;min-height:64px;padding:0 max(5vw,18px);background:#030b15f2}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:first-child{margin-right:auto;font:800 25px/1 "Saira Extra Condensed",Impact,sans-serif}
+.glass{border:1px solid var(--edge);border-radius:20px;background:repeating-linear-gradient(#ffffff05 0 1px,#0000 1px 3px),radial-gradient(90% 70% at 60% 0,#ffffff14,#fff0),linear-gradient(#3a4752b8,#1a222ab8 55%,#12181ec0);box-shadow:0 10px 26px #000a,inset 0 1px #d5edff33;padding:clamp(22px,3vw,34px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--ice);color:#03202a;font:600 17px Saira,system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;box-shadow:inset 0 1px #ffffff80,0 4px 14px #0008;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--ice2)}.btn:disabled{background:#5a6a76;color:#fff;cursor:default}
+.btn.line{background:#0b1622d9;color:var(--chalk);box-shadow:inset 0 0 0 1.5px #76828e}.btn.line:hover{background:#1d3244}
+label{display:block;font-weight:600}label small{font-weight:400;font-size:15px;color:var(--mute)}
+input:not([type=checkbox]){display:block;width:100%;min-height:52px;margin-top:6px;padding:0 14px;border:1.5px solid #76828e;border-radius:10px;background:#050e18d9;color:var(--chalk);font:400 17px Saira,system-ui,sans-serif}
+input:focus-visible{outline-offset:0}input[aria-invalid=true]{border-color:var(--warn)}
+.err{color:var(--warn);font-size:15px;font-weight:600}.err:empty{display:none}
+form{display:grid;gap:18px}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:clamp(30px,5vw,60px) max(5vw,18px)}
+#login{max-width:460px;margin-top:26px}.bar{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}li{display:grid;grid-template-columns:1.2fr 1.8fr 1.2fr .8fr auto;gap:4px 18px;align-items:center;padding:12px 18px!important;border-radius:14px!important}
+li b,li a{overflow-wrap:anywhere}li span{color:var(--mute);font-size:15px}li .btn{min-height:44px;padding:0 16px;font-size:15px}
+li .btn{grid-column:5;grid-row:1}.more{grid-column:1/-1}#tally{font-weight:600}#note{min-height:1.6em;color:var(--mute)}
+@media(max-width:860px){li{grid-template-columns:1fr auto}li>:not(.btn){grid-column:1}li .btn{grid-area:1/2/3/3}.bar .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<nav><a href="../">Let's Get This Money</a><a href="../join/">Sign-up page</a></nav>
+<main>
+<h1>Mailing list</h1>
+<form id="login" class="glass"><p>Use the same commissioner sign-in as your boards.</p>
+ <label>Email<input id="email" type="email" autocomplete="username" required></label>
+ <label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+ <button class="btn" id="in">Sign in</button><p class="err" id="err" role="alert"></p></form>
+<div id="list" hidden><div class="bar"><button class="btn" id="csv">Download spreadsheet</button><button class="btn line" id="mails">Copy emails</button><button class="btn line" id="phones">Copy numbers that want texts</button></div>
+<p id="tally"></p><p id="note" role="status"></p><ul id="rows"></ul></div>
+</main>
+<script src="../../firebase-config.js"></script>
+<script>
+{
+const FB=window.LGTM_FIREBASE, LIST=FB.databaseURL+'/mailing_list/people', $=id=>document.getElementById(id);
+let token='', people=[];
+const say=t=>$('note').textContent=t;
+async function load(){
+ const r=await fetch(`${LIST}.json?auth=${token}`,{cache:'no-store'}); if(!r.ok) throw Error('locked');
+ const by=new Map(); // one line per email, newest details win
+ for(const [id,p] of Object.entries(await r.json()||{}).sort((a,b)=>a[1].ts-b[1].ts)) by.set(p.email,{...p,ids:[...(by.get(p.email)?.ids||[]),id]});
+ people=[...by.values()].sort((a,b)=>b.ts-a.ts); draw();
+}
+function draw(){
+ say(people.length?`${people.length} ${people.length===1?'person':'people'} on the list. Newest first.`:'Nobody has signed up yet.');
+ const t={}; for(const p of people) for(const l of (p.likes||'').split(', ').filter(Boolean)) t[l]=(t[l]||0)+1;
+ $('tally').textContent=Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k}: ${n}`).join(', ');
+ for(const b of ['csv','mails','phones']) $(b).disabled=!people.length;
+ $('rows').replaceChildren(...people.map(p=>{ const li=document.createElement('li'); li.className='glass';
+  const el=(t,x,h)=>{const n=document.createElement(t); n.textContent=x; if(h)n.href=h; li.append(n); return n};
+  el('b',p.name); el('a',p.email,'mailto:'+encodeURIComponent(p.email)); el('span',p.phone?p.phone+(p.texts?', wants texts':''):'No phone'); el('span',new Date(p.ts).toLocaleDateString('en-US',{timeZone:'America/New_York'}));
+  const extra=[p.likes,p.nfl,p.nba].filter(Boolean).join(' | '); if(extra) el('span',extra).className='more';
+  const x=el('button','Remove'); x.type='button'; x.className='btn line'; x.setAttribute('aria-label','Remove '+p.name);
+  x.onclick=async()=>{ if(!x.dataset.sure){ x.dataset.sure=1; x.textContent='Tap again to remove'; setTimeout(()=>{delete x.dataset.sure;x.textContent='Remove'},4000); return }
+   x.disabled=true; const r=await fetch(`${LIST}.json?auth=${token}`,{method:'PATCH',body:JSON.stringify(Object.fromEntries(p.ids.map(i=>[i,null])))}).catch(()=>({}));
+   if(r.ok){ people=people.filter(q=>q!==p); draw() } else { x.disabled=false; say("That didn't go through. Sign in again and retry.") } };
+  return li })); }
+$('login').onsubmit=async e=>{ e.preventDefault(); $('err').textContent=''; $('in').disabled=true;
+ try{ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('pass').value,returnSecureToken:true})}), d=await r.json();
+  if(!r.ok||!d.idToken) throw Error('login'); token=d.idToken; $('pass').value=''; await load(); $('login').hidden=true; $('list').hidden=false;
+ }catch(x){ $('err').textContent=x.message==='login'?'Sign-in failed. Check the email and password.':x.message==='locked'?'Signed in, but this account cannot read the list.':'Could not connect. Try again.' }
+ $('in').disabled=false };
+const copy=async(a,what)=>{ if(!a.length) return say(`No ${what} to copy yet.`); try{ await navigator.clipboard.writeText(a.join(', ')); say(`Copied ${a.length} ${what}.`) }catch{ say('Copy was blocked. Use Download spreadsheet instead.') } };
+$('mails').onclick=()=>copy(people.map(p=>p.email),people.length===1?'email':'emails');
+$('phones').onclick=()=>{ const a=people.filter(p=>p.phone&&p.texts).map(p=>p.phone); copy(a,a.length===1?'number':'numbers') };
+// A leading = + - or @ would run as a formula in a spreadsheet, so it gets a quote mark in front.
+const cell=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';
+$('csv').onclick=()=>{ const rows=[['Name','Email','Phone','Wants texts','Likes to play','NFL team','NBA team','Joined'],...people.map(p=>[p.name,p.email,p.phone,p.texts?'Yes':'No',p.likes||'',p.nfl||'',p.nba||'',new Date(p.ts).toLocaleString('en-US',{timeZone:'America/New_York'})])];
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})); a.download='mailing-list.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000) };
+}
+</script>
+</body>
+</html>

@@ -111,7 +111,8 @@ h1,h2,h3{color:#eaf5ff}.band h2,.band p,.band small,.band strong,.band b,.band i
 
 /* Urgency: the countdown */
 #clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;padding:24px 28px;margin-bottom:16px}
-#clock[hidden]{display:none}
+[data-join][hidden],#clock[hidden]{display:none}
+#join .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(24px,4vw,44px)}#join p{margin-top:10px;color:var(--mute);max-width:34em}
 #clock h3{font-size:clamp(32px,3.4vw,46px)}#clock p{color:var(--mute)}
 #digits{display:flex;gap:clamp(14px,2.4vw,32px)}#digits div{text-align:center;min-width:clamp(52px,6vw,84px)}
 #digits b{display:block;font:800 clamp(52px,6.4vw,88px)/.9 "Saira Extra Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;color:var(--ice2);text-shadow:0 0 22px #2fb9ee99,0 1px 3px #000d}
@@ -150,7 +151,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px
 footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44px}
 
 @media(max-width:860px){
- nav>a:not(:nth-child(2)){display:none}
+ nav>a:not(:nth-child(2),[data-join]){display:none}nav{gap:18px}nav a{white-space:nowrap}
  .game{grid-template-columns:1fr 1fr;gap:10px 16px}.game>div:first-child,.game .btn{grid-column:1/-1}
  .game{padding:20px 18px 22px}#clock{padding:20px 18px}.duo,.how{grid-template-columns:1fr}.duo>img{aspect-ratio:16/11;object-fit:cover;object-position:50% 22%}
  .soon{grid-template-columns:1fr 1fr;gap:14px}
@@ -166,7 +167,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
-<nav id="nav"><b><a href="#walk">Let's Get This Money</a></b><a href="#boards">Boards</a><a href="#ads">Commercials</a><a href="#next">Next season</a><a href="#how">How it works</a></nav>
+<nav id="nav"><b><a href="#walk">Let's Get This Money</a></b><a href="#boards">Boards</a><a href="#ads">Commercials</a><a href="#next">Next season</a><a href="#how">How it works</a><a href="join/" data-join hidden>Join the list</a></nav>
 
 <main>
 <section id="walk" aria-label="Welcome">
@@ -227,6 +228,8 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  </div>
 </div></section>
 
+<section class="band" id="join" data-join hidden><div class="in glass"><div><h2>Not in yet?</h2><p>Get on the list and hear about it when a new board opens. You don't need a square to join.</p></div><a class="btn" href="join/">Join the list</a></div></section>
+
 <section class="band" id="out"><div class="in"><h2>Get your square before kickoff</h2>
  <div class="acts"><a class="btn" href="#boards">Choose a board</a><button type="button" class="btn line" id="share">Share this page</button></div></div></section>
 </main>
@@ -236,6 +239,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  <li><a href="https://ufel127-boop.github.io/playoff-hub/">Playoff hub</a></li>
  <li><a href="https://ufel127-boop.github.io/superbowl-hub/">Super Bowl hub</a></li>
  <li><a href="https://ufel127-boop.github.io/superbowl-hub/weekly-main-board.html">Weekly players' board</a></li>
+ <li data-join hidden><a href="join/">Join the list</a></li>
 </ul><p>Cash App, Zelle or cash. Overtime never counts.</p></div></footer>
 
 <script>
@@ -296,6 +300,9 @@ async function left(el){ const playoff=el.dataset.count.startsWith('playoffs/');
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.setProperty('--full',`${100-n}%`))); }
 const count=()=>{ if(!document.hidden) document.querySelectorAll('[data-count]').forEach(left) };
 count(); setInterval(count,60000); document.addEventListener('visibilitychange',count);
+
+// The mailing list links show only while sign-ups are open in the database.
+fetch(DATA+'mailing_list/open.json',{cache:'no-store'}).then(r=>{ if(r.ok) document.querySelectorAll('[data-join]').forEach(x=>x.hidden=false) }).catch(()=>{});
 
 /* ---- countdown to the next kickoff ---- */
 if(next){

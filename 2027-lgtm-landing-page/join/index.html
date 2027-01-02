@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join the list | Let's Get This Money</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Get a heads-up when a new football squares board opens.">
+<meta property="og:title" content="Join the Let's Get This Money list">
+<meta property="og:description" content="Get a heads-up when a new football squares board opens.">
+<meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/2027-lgtm-landing-page/media/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030b15">
+<link rel="icon" href="../../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--night:#030b15;--chalk:#f2f8ff;--mute:#d3e0ea;--ice:#47e7ff;--ice2:#bdf4ff;--ok:#62e0c8;--warn:#ffb08f;--edge:#8fa3b666}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--night);color:var(--chalk);font:400 17px/1.55 Saira,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;background:linear-gradient(#030b1580,#030b158c 45%,#030b15b8),url(../media/stadium.webp) center 35%/cover}
+h1,h2{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;color:#eaf5ff;text-wrap:balance}
+h1{font-size:clamp(52px,7vw,96px)}h2{font-size:clamp(34px,4vw,46px)}p{margin:0}h1,h2,p,label{text-shadow:0 1px 3px #000d}
+a{color:inherit}:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+nav{display:flex;align-items:center;gap:26px;min-height:64px;padding:0 max(5vw,18px);background:#030b15f2}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:first-child{margin-right:auto;font:800 25px/1 "Saira Extra Condensed",Impact,sans-serif}
+.glass{border:1px solid var(--edge);border-radius:20px;background:repeating-linear-gradient(#ffffff05 0 1px,#0000 1px 3px),radial-gradient(90% 70% at 60% 0,#ffffff14,#fff0),linear-gradient(#3a4752b8,#1a222ab8 55%,#12181ec0);box-shadow:0 10px 26px #000a,inset 0 1px #d5edff33;padding:clamp(22px,3vw,34px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--ice);color:#03202a;font:600 17px Saira,system-ui,sans-serif;text-decoration:none;border:0;border-radius:10px;box-shadow:inset 0 1px #ffffff80,0 4px 14px #0008;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--ice2)}.btn:disabled{background:#5a6a76;color:#fff;cursor:default}
+.btn.line{background:#0b1622d9;color:var(--chalk);box-shadow:inset 0 0 0 1.5px #76828e}.btn.line:hover{background:#1d3244}
+label{display:block;font-weight:600}label small{font-weight:400;font-size:15px;color:var(--mute)}
+input:not([type=checkbox]){display:block;width:100%;min-height:52px;margin-top:6px;padding:0 14px;border:1.5px solid #76828e;border-radius:10px;background:#050e18d9;color:var(--chalk);font:400 17px Saira,system-ui,sans-serif}
+input:focus-visible{outline-offset:0}input[aria-invalid=true]{border-color:var(--warn)}
+.err{color:var(--warn);font-size:15px;font-weight:600}.err:empty{display:none}
+form{display:grid;gap:18px}
+main{flex:1;width:100%;max-width:1200px;margin:auto;padding:clamp(36px,7vw,88px) max(5vw,18px);display:grid;grid-template-columns:5fr 5fr;gap:clamp(26px,6vw,88px);align-items:center}
+.lead{margin-top:18px;color:var(--mute);font-size:19px;max-width:30em}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;cursor:pointer;padding:6px 0}.check input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--ice)}
+.duo{display:grid;gap:18px}
+select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 12px;border:1.5px solid #76828e;border-radius:10px;background:#050e18;color:var(--chalk);font:400 17px Saira,system-ui,sans-serif}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;text-shadow:0 1px 3px #000d}legend small{font-weight:400;font-size:15px;color:var(--mute)}
+#likes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#likes label{position:relative;font-weight:600;cursor:pointer}
+#likes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#likes span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid #76828e;border-radius:10px;background:#0b1622d9;text-shadow:none;transition:background .15s}
+#likes input:hover+span{background:#1d3244}#likes input:checked+span{background:var(--ice);border-color:var(--ice);color:#03202a}#likes input:focus-visible+span{outline:3px solid var(--ice2);outline-offset:3px}
+.fine{font-size:15px;color:var(--mute)}.trap{position:absolute;left:-9999px}
+#done{text-align:left}#done p{margin:12px 0 22px;color:var(--mute)}
+@media(max-width:860px){main{grid-template-columns:1fr;align-items:start}}
+</style>
+</head>
+<body>
+<nav><a href="../">Let's Get This Money</a><a href="../#boards">Boards</a></nav>
+<main>
+<div><h1>Get on the list</h1><p class="lead">You don't need a square to join. Leave your details and you'll hear about it when a new board opens, for the playoffs, the Super Bowl and next season.</p></div>
+<div class="glass">
+<form id="form" novalidate>
+ <label>Name<input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="nameErr"><span class="err" id="nameErr"></span></label>
+ <label>Email<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80" required aria-describedby="emailErr"><span class="err" id="emailErr"></span></label>
+ <label>Phone <small>(optional)</small><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="phoneErr"><span class="err" id="phoneErr"></span></label>
+ <label class="check"><input id="texts" type="checkbox"><span>Text me about new boards too. Message and data rates may apply. Reply STOP to end texts.</span></label>
+ <fieldset><legend>What do you like to play? <small>(pick any)</small></legend><div id="likes"></div></fieldset>
+ <div class="duo"><label>Favorite NFL team<select id="nfl"><option value="">Pick a team</option></select></label><label>Favorite NBA team<select id="nba"><option value="">Pick a team</option></select></label></div>
+ <div class="trap" aria-hidden="true"><label>Website<input id="site" tabindex="-1" autocomplete="off"></label></div>
+ <button class="btn" id="send">Join the list</button>
+ <p class="err" id="formErr" role="alert"></p>
+ <p class="fine">Only the person who runs the pool can see your details. They never show on a board. Ask to come off any time.</p>
+</form>
+<div id="done" tabindex="-1" hidden><h2>You're on the list</h2><p id="doneText"></p><a class="btn" href="../#boards">See the boards</a></div>
+</div>
+</main>
+<script>
+{
+const LIST='https://super-bowl-xli-default-rtdb.firebaseio.com/mailing_list/', $=id=>document.getElementById(id);
+// Change these lists any time. The page updates itself.
+const LIKES=['$10 squares','$20 squares','Super Bowl squares','Survivor pool',"Pick 'em pool"];
+const TEAMS={
+ nfl:'Arizona Cardinals,Atlanta Falcons,Baltimore Ravens,Buffalo Bills,Carolina Panthers,Chicago Bears,Cincinnati Bengals,Cleveland Browns,Dallas Cowboys,Denver Broncos,Detroit Lions,Green Bay Packers,Houston Texans,Indianapolis Colts,Jacksonville Jaguars,Kansas City Chiefs,Las Vegas Raiders,Los Angeles Chargers,Los Angeles Rams,Miami Dolphins,Minnesota Vikings,New England Patriots,New Orleans Saints,New York Giants,New York Jets,Philadelphia Eagles,Pittsburgh Steelers,San Francisco 49ers,Seattle Seahawks,Tampa Bay Buccaneers,Tennessee Titans,Washington Commanders',
+ nba:'Atlanta Hawks,Boston Celtics,Brooklyn Nets,Charlotte Hornets,Chicago Bulls,Cleveland Cavaliers,Dallas Mavericks,Denver Nuggets,Detroit Pistons,Golden State Warriors,Houston Rockets,Indiana Pacers,LA Clippers,Los Angeles Lakers,Memphis Grizzlies,Miami Heat,Milwaukee Bucks,Minnesota Timberwolves,New Orleans Pelicans,New York Knicks,Oklahoma City Thunder,Orlando Magic,Philadelphia 76ers,Phoenix Suns,Portland Trail Blazers,Sacramento Kings,San Antonio Spurs,Toronto Raptors,Utah Jazz,Washington Wizards'};
+$('likes').innerHTML=LIKES.map(x=>`<label><input type="checkbox" value="${x}"><span>${x}</span></label>`).join('');
+for(const k in TEAMS) for(const t of TEAMS[k].split(',')) $(k).add(new Option(t));
+const closed=()=>{ $('send').disabled=true; $('send').textContent='Sign-ups open soon' };
+fetch(LIST+'open.json',{cache:'no-store'}).then(r=>{ if(r.status===401||r.status===403) closed() }).catch(()=>{});
+const digits=s=>{ const d=s.replace(/\D/g,''); return d.length===11&&d[0]==='1'?d.slice(1):d };
+const rules={
+ name:v=>v?'':'Enter your name.',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Enter an email like name@example.com.',
+ phone:v=>!v?($('texts').checked?'Enter a phone number to get texts.':''):digits(v).length===10?'':'Enter a 10-digit phone number.' };
+const check=k=>{ const m=rules[k]($(k).value.trim()); $(k+'Err').textContent=m; $(k).setAttribute('aria-invalid',!!m); return !m };
+for(const k in rules) $(k).oninput=()=>{ if($(k).getAttribute('aria-invalid')==='true') check(k) };
+$('texts').onchange=()=>check('phone');
+$('form').onsubmit=async e=>{ e.preventDefault(); $('formErr').textContent='';
+ const bad=Object.keys(rules).filter(k=>!check(k)); if(bad.length) return $(bad[0]).focus();
+ const p=digits($('phone').value), person={name:$('name').value.trim(),email:$('email').value.trim().toLowerCase(),phone:p?`${p.slice(0,3)}-${p.slice(3,6)}-${p.slice(6)}`:'',texts:$('texts').checked,likes:[...document.querySelectorAll('#likes input:checked')].map(x=>x.value).join(', '),nfl:$('nfl').value,nba:$('nba').value,ts:{'.sv':'timestamp'}};
+ const b=$('send'); b.disabled=true; b.textContent='Joining...';
+ try{
+  if(!$('site').value){ const r=await fetch(LIST+'people.json?print=silent',{method:'POST',body:JSON.stringify(person)}); if(!r.ok) throw r.status }
+  $('doneText').textContent=`Thanks, ${person.name}. We'll write to ${person.email} when a new board opens.`;
+  $('form').hidden=true; $('done').hidden=false; $('done').focus();
+ }catch(x){ b.disabled=false; b.textContent='Join the list';
+  $('formErr').textContent=typeof x==='number'?"That didn't save. Check your details and try again.":"You seem to be offline. Your details are still here, so try again in a moment." } };
+}
+</script>
+</body>
+</html>
