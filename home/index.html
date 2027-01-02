@@ -69,6 +69,10 @@ nav>a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav>a
 .keys button:hover{background:#3d4853}
 .player .shut,.player .ear{display:none;position:absolute;top:0;right:0;min-width:44px;height:44px;border:0;background:#07090cd9;font-size:22px;line-height:1}
 .player .ear{right:auto;left:0;padding:0 12px;font-size:14px;font-weight:600}
+.tap{position:absolute;inset:0;display:flex;align-items:end;justify-content:flex-start;text-decoration:none}
+.tap span{padding:5px 12px;background:#07090cd9;font-size:15px;font-weight:600;border-radius:0 4px 0 0}
+.tap:hover span{background:var(--turf);color:#0c1503}.tap:focus-visible{outline-offset:-3px}
+.tap.yt{inset:auto auto 0 0}.dock .tap span{font-size:14px;padding:3px 9px}
 .player.dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(300px,48vw);height:auto;aspect-ratio:16/9;border-radius:6px;box-shadow:0 0 0 1.5px #76828e,0 14px 50px #000}
 .player.dock .shut,.player.dock .ear:not([hidden]){display:block}
 .player.shutoff{display:none}
@@ -89,7 +93,8 @@ h2{font-size:clamp(44px,6vw,80px)}
 .duo>img{width:100%;border-radius:6px}
 .duo h2+p{margin:16px 0 28px;color:#c5d1ea;max-width:34em}
 .pick{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:22px 0;border-top:1px solid #3c5189}
-.pick h3{font-size:clamp(30px,3.2vw,42px)}.pick p{grid-column:1;color:#c5d1ea;font-size:16px}.pick .btn{grid-area:1/2/3/3}
+.pick h3{font-size:clamp(30px,3.2vw,42px)}.pick p{grid-column:1;color:#c5d1ea;font-size:16px}.pick .btn{grid-area:1/2/4/3}
+.left{color:var(--turf);font-weight:600}.left:empty{display:none}.pick .left{color:var(--turf)}
 
 /* Commercials */
 .reel{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -122,7 +127,7 @@ footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44
  .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(5vw,18px)*-1);padding:4px max(5vw,18px) 8px;scroll-padding:max(5vw,18px)}
  .ad{flex:0 0 76%;scroll-snap-align:start}
 }
-@media(max-width:480px){.pick{grid-template-columns:1fr}.pick .btn{grid-area:auto;margin-top:10px}.acts{width:100%}.acts .btn{flex:1 1 100%}.led span{font-size:14px}}
+@media(max-width:480px){.led{display:block}.led span{display:block;text-align:left;margin-top:4px}.pick{grid-template-columns:1fr}.pick .btn{grid-area:auto;margin-top:10px}.acts{width:100%}.acts .btn{flex:1 1 100%}.led span{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -138,6 +143,7 @@ footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44
      <div class="player" id="player">
       <div class="blur" id="blur"></div>
       <video id="video" muted playsinline preload="metadata"></video>
+      <a class="tap" id="tap" href="#boards"><span></span></a>
       <button type="button" class="ear" id="ear">Sound on</button>
       <button type="button" class="shut" id="shut" aria-label="Close commercial">×</button>
      </div>
@@ -160,8 +166,8 @@ footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44
 <section class="band" id="super"><div class="in duo">
  <img src="https://ufel127-boop.github.io/superbowl-hub/link-cover-2027.jpg" alt="Let's Get This Money over a football with cash falling" width="1200" height="1200" loading="lazy">
  <div><h2>Super Bowl LXI</h2><p>Sunday, February 14, 2027, 6:30 PM ET. Squares are $50 on both boards, and payment is due February 7.</p>
-  <div class="pick"><h3>$1,000 every quarter</h3><p>Four chances to win on one square.</p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-standard-1000.html">Open this board</a></div>
-  <div class="pick"><h3>Winner takes all $4,000</h3><p>One winner, on the final regulation score.</p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-winner-take-all.html">Open this board</a></div>
+  <div class="pick"><h3>$1,000 every quarter</h3><p>Four chances to win on one square.</p><p class="left" data-count="sb_lxi_standard_1000/board/squares"></p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-standard-1000.html">Open this board</a></div>
+  <div class="pick"><h3>Winner takes all $4,000</h3><p>One winner, on the final regulation score.</p><p class="left" data-count="sb_lxi_winner_take_all_4000/board/squares"></p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-winner-take-all.html">Open this board</a></div>
  </div>
 </div></section>
 
@@ -200,17 +206,18 @@ footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44
 const HUB='https://ufel127-boop.github.io/superbowl-hub/', PLAYOFF='https://ufel127-boop.github.io/playoff-hub/';
 
 // Commercials, in playing order. Use file for a video, or youtube for a YouTube video or live stream (the code after v=).
+// link = where a tap goes, button = the words on it. link:'next' always goes to the next board on the schedule.
 const ADS=[
- {title:'Playoffs and Super Bowl', note:'20 seconds', file:'media/playoffs-super-bowl-lxi.mp4', poster:'media/poster-playoffs.jpg'},
- {title:"What's your square?", note:'30 seconds', file:HUB+'commercial.mp4', poster:'media/poster-square.jpg'},
- {title:'The 2027 season', note:'20 seconds', file:HUB+'2027/screen/commercial-1-phone.mp4', poster:HUB+'2027/art/home-800.webp'}
+ {title:'Playoffs and Super Bowl', note:'20 seconds', link:'next', file:'media/playoffs-super-bowl-lxi.mp4', poster:'media/poster-playoffs.jpg'},
+ {title:"What's your square?", note:'30 seconds', link:HUB, button:'Get Super Bowl squares', file:HUB+'commercial.mp4', poster:'media/poster-square.jpg'},
+ {title:'The 2027 season', note:'20 seconds', link:'#next', button:'See next season', file:HUB+'2027/screen/commercial-1-phone.mp4', poster:HUB+'2027/art/home-800.webp'}
 ];
 
 // Boards by date. last = the last day of games, so the page knows what is next and what is over.
 const GAMES=[
- {name:'Wild Card', when:'January 16 to 18', first:'2027-01-16', last:'2027-01-18', link:PLAYOFF+'playoff-sheet-1.html?round=0', board:true},
- {name:'Divisional', when:'January 23 and 24', first:'2027-01-23', last:'2027-01-24', link:PLAYOFF+'playoff-sheet-1.html?round=1', board:true},
- {name:'Conference', when:'January 31', first:'2027-01-31', last:'2027-01-31', link:PLAYOFF+'playoff-sheet-1.html?round=2', board:true},
+ {name:'Wild Card', when:'January 16 to 18', first:'2027-01-16', last:'2027-01-18', link:PLAYOFF+'playoff-sheet-1.html?round=0', board:true, count:'playoffs/board/squares'},
+ {name:'Divisional', when:'January 23 and 24', first:'2027-01-23', last:'2027-01-24', link:PLAYOFF+'playoff-sheet-1.html?round=1', board:true, count:'playoffs/divisional/squares'},
+ {name:'Conference', when:'January 31', first:'2027-01-31', last:'2027-01-31', link:PLAYOFF+'playoff-sheet-1.html?round=2', board:true, count:'playoffs/conference/squares'},
  {name:'Super Bowl LXI', when:'February 14', first:'2027-02-14', last:'2027-02-14', link:HUB}
 ];
 
@@ -233,9 +240,20 @@ if(next){
  $('stageBtn').href=next.link; $('stageBtn').textContent=`Get ${next.name} squares`;
 }else{ $('nextName').textContent='See you next season'; $('stageBtn').href='#next'; $('stageBtn').textContent='See next season'; }
 
-$('games').innerHTML=GAMES.filter(g=>g.board).map(g=>{const over=day(g.last,1)<=now;return `<article class="game${over?' over':''}"><div><h3>${g.name}</h3><small>${g.when}${g===next?' <span class="tag">Up next</span>':''}</small></div><div><strong>$20</strong><small>a square</small></div><div><strong>$400</strong><small>every quarter</small></div><a class="btn${g===next?'':' line'}" href="${g.link}" aria-label="${over?'See':'Open'} the ${g.name} board">${over?'See results':'Open board'}</a></article>`}).join('');
+$('games').innerHTML=GAMES.filter(g=>g.board).map(g=>{const over=day(g.last,1)<=now;return `<article class="game${over?' over':''}"><div><h3>${g.name}</h3><small>${g.when}${g===next?' <span class="tag">Up next</span>':''}</small>${over?'':`<p class="left" data-count="${g.count}"></p>`}</div><div><strong>$20</strong><small>a square</small></div><div><strong>$400</strong><small>every quarter</small></div><a class="btn${g===next?'':' line'}" href="${g.link}" aria-label="${over?'See':'Open'} the ${g.name} board">${over?'See results':'Open board'}</a></article>`}).join('');
 $('soon').innerHTML=SOON.map(s=>`<div><img src="${HUB}2027/art/${s.art}-800.webp" alt="" width="800" height="450" loading="lazy"><h3>${s.name}</h3><p>${s.line}</p>${s.link?`<p><a class="btn" href="${s.link}">Open board</a></p>`:''}</div>`).join('');
 $('reel').innerHTML=ADS.map((a,i)=>`<button type="button" class="ad" data-i="${i}"><span style="background-image:url('${a.poster||''}')"></span><b>${a.title}</b><i></i></button>`).join('');
+
+/* ---- squares left, read from the same place the boards use. Shows nothing if it can't be read. ---- */
+const DATA='https://super-bowl-xli-default-rtdb.firebaseio.com/';
+async function left(el){ const playoff=el.dataset.count.startsWith('playoffs/'); let n=null;
+ try{ const res=await fetch(DATA+el.dataset.count+'.json'+(playoff?'':'?shallow=true'),{cache:'no-store'});
+  if(res.ok){ const d=await res.json(), cells=Object.values(d||{}).filter(Boolean);
+   if(playoff){ if(cells.length===100) n=cells.filter(c=>c.status==='open').length } else if(cells.length<=100) n=100-cells.length; }
+ }catch{}
+ el.textContent=n===null?'':n===0?'Sold out':n===1?'1 square left':`${n} squares left`; }
+const count=()=>{ if(!document.hidden) document.querySelectorAll('[data-count]').forEach(left) };
+count(); setInterval(count,60000); document.addEventListener('visibilitychange',count);
 
 /* ---- commercials ---- */
 const v=$('video'), box=$('player'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -251,6 +269,9 @@ function show(i,start){
   frame=document.createElement('iframe'); frame.title=a.title; frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.youtube)}?playsinline=1&mute=1&autoplay=${start?1:0}`; v.after(frame);
  }else{ v.poster=a.poster||''; v.src=a.file; if(start) v.play().catch(keys); }
+ const up=a.link==='next'; $('tap').href=up?(next?next.link:'#next'):a.link||'#boards';
+ $('tap').firstChild.textContent=up?(next?`Get ${next.name} squares`:'See next season'):a.button||'See the boards';
+ $('tap').classList.toggle('yt',!!a.youtube);
  mark(); keys();
 }
 v.onended=()=>show(cur+1,true); v.onplay=v.onpause=v.onvolumechange=keys;
