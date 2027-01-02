@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 LGTM landing page</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Football squares for the playoffs and the Super Bowl. Pick a board and get your squares.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 LGTM landing page">
+<meta property="og:description" content="Football squares for the playoffs and the Super Bowl. Pick a board and get your squares.">
+<meta property="og:url" content="https://ufel127-boop.github.io/superbowl-hub/2027-lgtm-landing-page/">
+<meta property="og:image" content="https://ufel127-boop.github.io/superbowl-hub/2027-lgtm-landing-page/media/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="https://ufel127-boop.github.io/superbowl-hub/icon-192.png">
+<link rel="preload" as="image" href="media/tunnel.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--night:#07090c;--steel:#171c22;--line:#343d47;--chalk:#f1f5f8;--mute:#a9b4bf;--turf:#8fe04a;--red:#ff4d3f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--chalk);font:400 17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0}img{max-width:100%;height:auto;display:block}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--turf);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--turf);color:#0c1503;font-weight:600;text-decoration:none;border:0;border-radius:4px;transition:background .2s}
+.btn:hover{background:#a9f266}
+.btn.line{background:none;color:var(--chalk);box-shadow:inset 0 0 0 1.5px #76828e}.btn.line:hover{background:#ffffff1c}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;height:64px;padding:0 max(5vw,18px);transition:background .25s}
+nav.on{background:#07090cf2}
+nav b{font:800 25px/1 "Saira Extra Condensed",Impact,sans-serif;margin-right:auto}
+nav b a{text-decoration:none}
+nav>a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav>a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* The walk out of the tunnel */
+#walk{position:relative;height:230svh;z-index:5}
+.pin{position:sticky;top:0;height:100svh;min-height:520px}
+.clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stage{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:72px 16px 24px;background:#0a0e13 url(media/stadium.webp) center 70%/cover}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(#07090c99,#07090c00 40%,#07090c00 70%,#07090ca6)}
+.jumbo{position:relative;width:min(92vw,calc((100svh - 340px)*1.78),940px);padding:10px;background:linear-gradient(#3b454f,#12161b 12%,#1d242b);border-radius:8px;box-shadow:0 30px 80px #000c}
+.jumbo::before{content:"";position:absolute;bottom:100%;left:14%;right:14%;height:50svh;border:solid #2c343c;border-width:0 5px;pointer-events:none}
+.slot{aspect-ratio:16/9;background:#000}
+.led{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 8px 4px}
+.led p{font:800 clamp(21px,2.6vw,32px)/1 "Saira Extra Condensed",Impact,sans-serif}
+.led span{color:var(--turf);font-size:16px;text-align:right}
+.acts{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.tunnel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.open{position:absolute;inset:auto 0 0;padding:0 max(5vw,18px) clamp(26px,5svh,56px);text-align:center;display:grid;justify-items:center;gap:16px}
+.open h1{font-size:clamp(58px,min(9.5vw,19svh),150px);line-height:.84;text-shadow:0 1px 12px #0009}
+.open p{font-size:clamp(17px,1.5vw,20px);text-shadow:0 1px 14px #000,0 0 30px #000;max-width:34em}
+.still #walk{height:auto}.still .clip,.still .jumbo::before{display:none}.still .pin{position:relative;height:auto}
+.still .stage{position:relative;padding-top:96px}.still .open{position:relative;padding-top:90px}
+
+@media(min-width:861px){.open br{display:none}#out{padding-bottom:52px}}
+/* Commercial player: sits in the big screen, then follows in the corner */
+.player{position:relative;height:100%;background:#000;overflow:hidden}
+.player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+.player .blur{position:absolute;inset:-8%;background:center/cover;opacity:.4;filter:blur(18px)}
+.keys{display:flex;gap:6px;padding:8px 8px 2px}
+.keys button{white-space:nowrap;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#2c353e;font-size:15px;font-weight:600}
+.keys button:hover{background:#3d4853}
+.player .shut,.player .ear{display:none;position:absolute;top:0;right:0;min-width:44px;height:44px;border:0;background:#07090cd9;font-size:22px;line-height:1}
+.player .ear{right:auto;left:0;padding:0 12px;font-size:14px;font-weight:600}
+.tap{position:absolute;inset:0;display:flex;align-items:end;justify-content:flex-start;text-decoration:none}
+.tap span{padding:5px 12px;background:#07090cd9;font-size:15px;font-weight:600;border-radius:0 4px 0 0}
+.tap:hover span{background:var(--turf);color:#0c1503}.tap:focus-visible{outline-offset:-3px}
+.tap.yt{inset:auto auto 0 0}.dock .tap span{font-size:14px;padding:3px 9px}
+.player.dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(300px,48vw);height:auto;aspect-ratio:16/9;border-radius:6px;box-shadow:0 0 0 1.5px #76828e,0 14px 50px #000}
+.player.dock .shut,.player.dock .ear:not([hidden]){display:block}
+.player.shutoff{display:none}
+
+/* Boards */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:34px}
+h2{font-size:clamp(44px,6vw,80px)}
+.head p{max-width:30em;color:var(--mute)}
+.game{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px 28px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.game:last-child{border-bottom:1px solid var(--line)}
+.game h3{font-size:clamp(34px,3.6vw,48px)}
+.game small{display:block;font-size:15px;color:var(--mute)}
+.game strong{font:800 32px/1 "Saira Extra Condensed",Impact,sans-serif}
+.game .tag{color:var(--turf);font-size:16px;font-weight:600}
+.game.over{opacity:.55}
+#super{background:#0c1a3a}
+.duo{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,72px);align-items:center}
+.duo>img{width:100%;border-radius:6px}
+.duo h2+p{margin:16px 0 28px;color:#c5d1ea;max-width:34em}
+.pick{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:22px 0;border-top:1px solid #3c5189}
+.pick h3{font-size:clamp(30px,3.2vw,42px)}.pick p{grid-column:1;color:#c5d1ea;font-size:16px}.pick .btn{grid-area:1/2/4/3}
+.left{color:var(--turf);font-weight:600}.left:empty{display:none}.pick .left{color:var(--turf)}
+
+/* Commercials */
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ad{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.ad span{display:block;aspect-ratio:16/9;background:#000 center 28%/cover;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff26}
+.ad b{display:block;margin-top:12px;font-weight:600}.ad i{font-style:normal;color:var(--mute);font-size:15px}
+.ad:hover b{text-decoration:underline;text-underline-offset:4px}
+.ad[aria-pressed=true] span{box-shadow:0 0 0 3px var(--turf)}.ad[aria-pressed=true] i{color:var(--turf)}
+
+#next{background:var(--steel)}
+.soon{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.soon img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.soon h3{font-size:31px;margin:14px 0 4px}.soon p{color:var(--mute);font-size:16px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}
+.how h3{font-size:34px;margin-bottom:8px}.how p{color:var(--mute)}
+#out{position:relative;min-height:min(86svh,760px);display:grid;align-items:end;background:url(media/run-out.webp) center 30%/cover}
+#out::before{content:"";position:absolute;inset:0;background:linear-gradient(#07090c,#07090c00 25%,#07090c00 45%,#07090cf0)}
+#out .in{position:relative;width:100%;text-align:center}
+#out .acts{margin-top:20px}
+footer{padding:44px max(5vw,18px) 120px;color:var(--mute);font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{color:var(--chalk);display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:860px){
+ nav>a:not(:nth-child(2)){display:none}
+ .game{grid-template-columns:1fr 1fr;gap:10px 16px}.game>div:first-child,.game .btn{grid-column:1/-1}
+ .duo,.how{grid-template-columns:1fr}.duo>img{aspect-ratio:16/10;object-fit:cover}
+ .soon{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(5vw,18px)*-1);padding:4px max(5vw,18px) 8px;scroll-padding:max(5vw,18px)}
+ .ad{flex:0 0 76%;scroll-snap-align:start}
+}
+@media(max-width:480px){.led{display:block}.led span{display:block;text-align:left;margin-top:4px}.pick{grid-template-columns:1fr}.pick .btn{grid-area:auto;margin-top:10px}.acts{width:100%}.acts .btn{flex:1 1 100%}.led span{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav id="nav"><b><a href="#walk">Let's Get This Money</a></b><a href="#boards">Boards</a><a href="#ads">Commercials</a><a href="#next">Next season</a><a href="#how">How it works</a></nav>
+
+<main>
+<section id="walk" aria-label="Welcome">
+ <div class="pin">
+  <div class="stage" id="stage">
+   <div class="jumbo">
+    <div class="slot" id="slot">
+     <div class="player" id="player">
+      <div class="blur" id="blur"></div>
+      <video id="video" muted playsinline preload="metadata"></video>
+      <a class="tap" id="tap" href="#boards"><span></span></a>
+      <button type="button" class="ear" id="ear">Sound on</button>
+      <button type="button" class="shut" id="shut" aria-label="Close commercial">×</button>
+     </div>
+    </div>
+    <div class="led"><p id="nextName">Football squares</p><span id="nextWhen"></span></div>
+    <div class="keys"><button type="button" id="play">Pause</button><button type="button" id="sound">Sound on</button><button type="button" id="skip">Next ad</button></div>
+   </div>
+   <div class="acts"><a class="btn" id="stageBtn" href="https://ufel127-boop.github.io/playoff-hub/">Get playoff squares</a><a class="btn line" href="#boards">See every board</a></div>
+  </div>
+  <div class="clip"><img class="tunnel" id="tunnel" src="media/tunnel.webp" alt="" width="1920" height="1080"></div>
+  <div class="open" id="open"><h1>Let's Get <br>This Money</h1><p>Football squares for the playoffs and the Super Bowl.</p><a class="btn" id="go" href="#boards">Walk out to the field</a></div>
+ </div>
+</section>
+
+<section class="band" id="boards"><div class="in">
+ <div class="head"><h2>Playoff boards</h2><p>Every round gets its own 100 squares. Play one round or all three.</p></div>
+ <div id="games"></div>
+</div></section>
+
+<section class="band" id="super"><div class="in duo">
+ <img src="https://ufel127-boop.github.io/superbowl-hub/link-cover-2027.jpg" alt="Let's Get This Money over a football with cash falling" width="1200" height="1200" loading="lazy">
+ <div><h2>Super Bowl LXI</h2><p>Sunday, February 14, 2027, 6:30 PM ET. Squares are $50 on both boards, and payment is due February 7.</p>
+  <div class="pick"><h3>$1,000 every quarter</h3><p>Four chances to win on one square.</p><p class="left" data-count="sb_lxi_standard_1000/board/squares"></p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-standard-1000.html">Open this board</a></div>
+  <div class="pick"><h3>Winner takes all $4,000</h3><p>One winner, on the final regulation score.</p><p class="left" data-count="sb_lxi_winner_take_all_4000/board/squares"></p><a class="btn" href="https://ufel127-boop.github.io/superbowl-hub/superbowl-winner-take-all.html">Open this board</a></div>
+ </div>
+</div></section>
+
+<section class="band" id="ads"><div class="in">
+ <div class="head"><h2>On the big screen</h2><p>Pick a commercial and it plays on the screen.</p></div>
+ <div class="reel" id="reel"></div>
+</div></section>
+
+<section class="band" id="next"><div class="in">
+ <div class="head"><h2>Coming next season</h2><p>These boards open when the 2027 season starts.</p></div>
+ <div class="soon" id="soon"></div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+ <div class="head"><h2>How squares work</h2></div>
+ <div class="how">
+  <div><h3>Pick your squares</h3><p>Open a board and tap any open square. First come, first served.</p></div>
+  <div><h3>Pay before the deadline</h3><p>Cash App, Zelle or cash. Your square shows as paid once the payment is in.</p></div>
+  <div><h3>Match the score</h3><p>Each row and column gets a number. If yours match the last digit of both scores, you win. Overtime never counts.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="out"><div class="in"><h2>Get your square before kickoff</h2>
+ <div class="acts"><a class="btn" href="#boards">Choose a board</a><button type="button" class="btn line" id="share">Share this page</button></div></div></section>
+</main>
+
+<footer><div class="in"><ul>
+ <li><a href="https://ufel127-boop.github.io/playoff-hub/">Playoff hub</a></li>
+ <li><a href="https://ufel127-boop.github.io/superbowl-hub/">Super Bowl hub</a></li>
+ <li><a href="https://ufel127-boop.github.io/superbowl-hub/weekly-main-board.html">Weekly players' board</a></li>
+</ul><p>Cash App, Zelle or cash. Overtime never counts.</p></div></footer>
+
+<script>
+{
+/* ============ CHANGE THESE LISTS. The page updates itself. ============ */
+const HUB='https://ufel127-boop.github.io/superbowl-hub/', PLAYOFF='https://ufel127-boop.github.io/playoff-hub/';
+
+// Commercials, in playing order. Use file for a video, or youtube for a YouTube video or live stream (the code after v=).
+// link = where a tap goes, button = the words on it. link:'next' always goes to the next board on the schedule.
+const ADS=[
+ {title:'Playoffs and Super Bowl', note:'20 seconds', link:'next', file:'media/playoffs-super-bowl-lxi.mp4', poster:'media/poster-playoffs.jpg'},
+ {title:"What's your square?", note:'30 seconds', link:HUB, button:'Get Super Bowl squares', file:HUB+'commercial.mp4', poster:'media/poster-square.jpg'},
+ {title:'The 2027 season', note:'20 seconds', link:'#next', button:'See next season', file:HUB+'2027/screen/commercial-1-phone.mp4', poster:HUB+'2027/art/home-800.webp'}
+];
+
+// Boards by date. last = the last day of games, so the page knows what is next and what is over.
+const GAMES=[
+ {name:'Wild Card', when:'January 16 to 18', first:'2027-01-16', last:'2027-01-18', link:PLAYOFF+'playoff-sheet-1.html?round=0', board:true, count:'playoffs/board/squares'},
+ {name:'Divisional', when:'January 23 and 24', first:'2027-01-23', last:'2027-01-24', link:PLAYOFF+'playoff-sheet-1.html?round=1', board:true, count:'playoffs/divisional/squares'},
+ {name:'Conference', when:'January 31', first:'2027-01-31', last:'2027-01-31', link:PLAYOFF+'playoff-sheet-1.html?round=2', board:true, count:'playoffs/conference/squares'},
+ {name:'Super Bowl LXI', when:'February 14', first:'2027-02-14', last:'2027-02-14', link:HUB}
+];
+
+// Next season. Add link:'...' to a line when its board opens, and a button shows up.
+const SOON=[
+ {name:'$10 weekly sheet', line:'$225 a quarter. A new board every week.', art:'weekly-10'},
+ {name:'$20 weekly sheet', line:'$400 a quarter. A new board every week.', art:'weekly-20'},
+ {name:'Thanksgiving', line:'$25 a square, $425 a quarter.', art:'thanksgiving'},
+ {name:'Christmas', line:'$25 a square, $425 a quarter.', art:'christmas'}
+];
+/* ====================================================================== */
+
+const $=id=>document.getElementById(id), day=(s,add=0)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+add)};
+const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const next=GAMES.find(g=>day(g.last,1)>now);
+if(next){
+ const n=Math.round((day(next.first)-today)/864e5);
+ $('nextName').textContent=`Up next: ${next.name}`;
+ $('nextWhen').textContent=n>1?`${next.when}, ${n} days away`:n===1?'Starts tomorrow':'Playing now';
+ $('stageBtn').href=next.link; $('stageBtn').textContent=`Get ${next.name} squares`;
+}else{ $('nextName').textContent='See you next season'; $('stageBtn').href='#next'; $('stageBtn').textContent='See next season'; }
+
+$('games').innerHTML=GAMES.filter(g=>g.board).map(g=>{const over=day(g.last,1)<=now;return `<article class="game${over?' over':''}"><div><h3>${g.name}</h3><small>${g.when}${g===next?' <span class="tag">Up next</span>':''}</small>${over?'':`<p class="left" data-count="${g.count}"></p>`}</div><div><strong>$20</strong><small>a square</small></div><div><strong>$400</strong><small>every quarter</small></div><a class="btn${g===next?'':' line'}" href="${g.link}" aria-label="${over?'See':'Open'} the ${g.name} board">${over?'See results':'Open board'}</a></article>`}).join('');
+$('soon').innerHTML=SOON.map(s=>`<div><img src="${HUB}2027/art/${s.art}-800.webp" alt="" width="800" height="450" loading="lazy"><h3>${s.name}</h3><p>${s.line}</p>${s.link?`<p><a class="btn" href="${s.link}">Open board</a></p>`:''}</div>`).join('');
+$('reel').innerHTML=ADS.map((a,i)=>`<button type="button" class="ad" data-i="${i}"><span style="background-image:url('${a.poster||''}')"></span><b>${a.title}</b><i></i></button>`).join('');
+
+/* ---- squares left, read from the same place the boards use. Shows nothing if it can't be read. ---- */
+const DATA='https://super-bowl-xli-default-rtdb.firebaseio.com/';
+async function left(el){ const playoff=el.dataset.count.startsWith('playoffs/'); let n=null;
+ try{ const res=await fetch(DATA+el.dataset.count+'.json'+(playoff?'':'?shallow=true'),{cache:'no-store'});
+  if(res.ok){ const d=await res.json(), cells=Object.values(d||{}).filter(Boolean);
+   if(playoff){ if(cells.length===100) n=cells.filter(c=>c.status==='open').length } else if(cells.length<=100) n=100-cells.length; }
+ }catch{}
+ el.textContent=n===null?'':n===0?'Sold out':n===1?'1 square left':`${n} squares left`; }
+const count=()=>{ if(!document.hidden) document.querySelectorAll('[data-count]').forEach(left) };
+count(); setInterval(count,60000); document.addEventListener('visibilitychange',count);
+
+/* ---- commercials ---- */
+const v=$('video'), box=$('player'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0, frame=null, held=calm||!!navigator.connection?.saveData;
+const keys=()=>{$('play').textContent=v.paused?'Play':'Pause';$('sound').textContent=$('ear').textContent=v.muted?'Sound on':'Sound off'};
+const mark=()=>document.querySelectorAll('.ad').forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);b.querySelector('i').textContent=i===cur?'On the screen':ADS[i].note||''});
+function show(i,start){
+ cur=(i+ADS.length)%ADS.length; const a=ADS[cur];
+ frame?.remove(); frame=null; v.pause();
+ $('blur').style.backgroundImage=a.poster?`url('${a.poster}')`:'';
+ v.hidden=$('play').hidden=$('sound').hidden=$('ear').hidden=!!a.youtube;
+ if(a.youtube){ v.removeAttribute('src');
+  frame=document.createElement('iframe'); frame.title=a.title; frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.youtube)}?playsinline=1&mute=1&autoplay=${start?1:0}`; v.after(frame);
+ }else{ v.poster=a.poster||''; v.src=a.file; if(start) v.play().catch(keys); }
+ const up=a.link==='next'; $('tap').href=up?(next?next.link:'#next'):a.link||'#boards';
+ $('tap').firstChild.textContent=up?(next?`Get ${next.name} squares`:'See next season'):a.button||'See the boards';
+ $('tap').classList.toggle('yt',!!a.youtube);
+ mark(); keys();
+}
+v.onended=()=>show(cur+1,true); v.onplay=v.onpause=v.onvolumechange=keys;
+v.onerror=()=>{ if(v.getAttribute('src')&&!v.dataset.bad){v.dataset.bad=1;show(cur+1,!held)} };
+v.onplaying=()=>delete v.dataset.bad;
+$('play').onclick=()=>{held=!v.paused; v.paused?v.play().catch(keys):v.pause()};
+$('sound').onclick=$('ear').onclick=()=>{v.muted=!v.muted; if(v.paused&&!v.muted)v.play().catch(keys)};
+$('skip').onclick=()=>show(cur+1,true);
+$('reel').onclick=e=>{const b=e.target.closest('.ad'); if(!b)return; closed=false; held=false; box.classList.remove('shutoff'); show(+b.dataset.i,true); dock()};
+
+/* ---- the walk: the tunnel grows past you while the field comes up to full size ---- */
+const root=document.documentElement, walk=$('walk'), stage=$('stage'), tunnel=$('tunnel'), open=$('open');
+const HOLE={x:.404,y:.33,w:.189,h:.274};   // where the doorway sits in the tunnel picture
+let closed=false, out=false, W,H,cx,cy,hw,hh;
+function size(){ W=root.clientWidth; H=stage.parentNode.clientHeight; const k=Math.max(W/16,H/9), iw=k*16, ih=k*9;
+ hw=HOLE.w*iw; hh=HOLE.h*ih; cx=(W-iw)/2+(HOLE.x+HOLE.w/2)*iw; cy=(H-ih)/2+(HOLE.y+HOLE.h/2)*ih; tunnel.style.transformOrigin=`${cx}px ${cy}px`; paint(); }
+function paint(){
+ $('nav').classList.toggle('on',scrollY>walk.offsetHeight-H-4);
+ if(calm) return dock();
+ const p=Math.min(1,Math.max(0,scrollY/(walk.offsetHeight-H)*1.12)), e=p*p*(3-2*p);
+ const end=Math.max(W/hw,H/hh)*1.12, t=Math.pow(end,e), s0=Math.min(1,Math.max(hw/W,hh/H)*1.06), s=s0+(1-s0)*e;
+ out=p>=1;
+ tunnel.style.visibility=out?'hidden':''; tunnel.style.transform=`scale(${t})`;
+ stage.style.transform=out?'none':`translate(${(cx-W/2)*(1-e)}px,${(cy-H/2)*(1-e)}px) scale(${s})`;
+ stage.inert=p<.6; 
+ const o=Math.max(0,1-p*3.2); open.style.opacity=o; open.style.visibility=o?'':'hidden';
+ dock();
+}
+function dock(){ const gone=(out||calm)&&$('slot').getBoundingClientRect().bottom<70;
+ if(!gone&&closed){closed=false; box.classList.remove('shutoff'); if(!held&&!frame)v.play().catch(keys)}
+ box.classList.toggle('dock',gone&&!closed); }
+$('shut').onclick=()=>{closed=true; v.pause(); if(frame)show(cur,false); box.classList.add('shutoff'); box.classList.remove('dock')};
+$('go').onclick=e=>{ e.preventDefault(); scrollTo({top:calm?stage.offsetTop:walk.offsetHeight-H,behavior:calm?'auto':'smooth'}) };
+if(calm){ root.classList.add('still'); $('open').parentNode.prepend(open); }
+let tick=0; addEventListener('scroll',()=>{ if(!tick)tick=requestAnimationFrame(()=>{tick=0;paint()}) },{passive:true});
+addEventListener('resize',size); size(); show(0,!held);
+
+$('share').onclick=async()=>{ const url=location.href.split('#')[0], b=$('share');
+ try{ if(navigator.share) await navigator.share({title:document.title,url}); else{ await navigator.clipboard.writeText(url); b.textContent='Link copied'; setTimeout(()=>b.textContent='Share this page',2500)} }catch(e){ if(e.name!=='AbortError')prompt('Copy this link',url) } };
+}
+</script>
+</body>
+</html>
